@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</title>
+<meta name="description" content="สื่อการสอนเรื่องการพัฒนาเว็บด้วยภาษา HTML เบื้องต้น พร้อมตัวอย่างโค้ดและผลลัพธ์จริง และพื้นที่ทดลองเขียน HTML">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root{--navy:#0F2A5F;--navy2:#21407A;--blue:#1F5FBF;--ink:#1A2238;--lbg:#EEF3FC;--yel:#FFC72C;--lyel:#FFF1C8;--orange:#E07B1E;--mblue:#78A0E1;--gray:#5B6577;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0A1E45;overflow:hidden}
+body{font-family:'Sarabun',Tahoma,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num,.year,.statnum,.iphead,.evonum,.bits{font-family:'Prompt',Tahoma,sans-serif}
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;box-shadow:0 20px 60px rgba(0,0,0,.35);border-radius:6px;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;padding:40px 56px 60px;display:flex;flex-direction:column;gap:18px;background:#fff;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.slide.dark{background:var(--navy);color:#fff}
+.slide h2{font-size:34px;font-weight:600;line-height:1.3;color:var(--navy)}
+.slide.dark h2{color:#fff}
+h3{font-size:19px;font-weight:600;line-height:1.35;color:var(--navy)}
+h3.xl{font-size:22px}
+p{font-size:16.5px;line-height:1.6}
+.small{font-size:15px;line-height:1.5}
+.lead{font-size:18px}
+.muted{color:var(--gray)}
+.soft{color:#C9D6F0}
+.hl-y{color:var(--yel)!important}
+.navy-t{color:var(--navy)}
+.big{font-size:20px;font-weight:600;font-family:'Prompt',Tahoma,sans-serif}
+.note{font-size:15px;color:var(--gray);font-style:italic}
+.source{font-size:13px;color:var(--gray)}
+.foot{position:absolute;left:56px;right:56px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:var(--gray)}
+.dark .foot{color:#9FB4DA}
+.grow{flex:1;min-height:0}
+.grow1{flex:1}
+.row{display:flex;gap:16px;align-items:center}
+.row.between{justify-content:space-between}
+.item{align-items:flex-start}
+.item>div{flex:1}
+.stack{display:flex;flex-direction:column;gap:14px;min-height:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cols-5-4{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.cols-gif{display:grid;grid-template-columns:1.75fr 1fr;gap:26px;align-items:start}
+.cols-gif.rev{grid-template-columns:1fr 1.75fr}
+.cols-5-6{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
+.cols-8-4{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+.cols-6-5{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+/* cards */
+.card{border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;background:var(--lbg)}
+.card.b{background:var(--lbg)}
+.card.y{background:var(--lyel)}
+.card.y2{background:var(--yel)}
+.card.navy{background:var(--navy);color:#fff}
+.card.navy h3{color:#fff}
+.card.blue{background:var(--blue);color:#fff}
+.card.blue h3{color:#fff}
+.card.white{background:#fff;color:var(--ink)}
+.card.sm{padding:12px 18px;gap:2px}
+/* icons */
+.i{width:24px;height:24px;stroke-width:2}
+.dot{width:54px;height:54px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--lbg);color:var(--blue)}
+.dot .i{width:26px;height:26px}
+.dot.yel{background:var(--yel);color:var(--navy)}
+.dot.navy{background:var(--navy);color:var(--yel)}
+.dot.white{background:#fff;color:var(--gray)}
+.dot.ly{background:var(--lyel);color:var(--navy)}
+.num{font-size:30px;font-weight:700;color:var(--blue)}
+.grid4>.card h3{margin-top:14px;font-size:20px}
+/* slide 1 cover */
+.cover{flex-direction:row;align-items:center;padding:56px 72px}
+.cover-text{flex:1;display:flex;flex-direction:column;gap:18px}
+.cover h1{font-size:60px;line-height:1.25;font-weight:700;color:#fff}
+.cover-sub{font-size:26px;color:var(--yel);font-family:'Prompt',Tahoma,sans-serif;font-weight:500}
+.pill-y{align-self:flex-start;background:rgba(255,199,44,.15);color:var(--yel);border:1px solid rgba(255,199,44,.5);border-radius:999px;padding:6px 16px;font-size:15px}
+.hint{font-size:15px;color:#9FB4DA;margin-top:24px}
+.orbit{position:relative;width:440px;height:440px;flex:none}
+.orbit .ring{position:absolute;inset:0;border-radius:50%;background:var(--blue)}
+.orbit .core{position:absolute;inset:70px;border-radius:50%;background:var(--yel);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.orbit .core .i{width:150px;height:150px;stroke-width:1.6;animation:spin 24s linear infinite}
+.sat{position:absolute;width:76px;height:76px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:bob 4s ease-in-out infinite}
+.sat .i{width:34px;height:34px}
+.s1{left:-20px;top:-6px}.s2{right:-24px;top:30px;animation-delay:-1s}.s3{right:-14px;bottom:20px;animation-delay:-2s}.s4{left:-14px;bottom:30px;animation-delay:-3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* stats */
+.stat{padding:16px 24px;gap:2px;flex:1;justify-content:center}
+.statnum{font-size:36px;font-weight:700;color:var(--navy);line-height:1.2}
+.card.navy .statnum{color:#fff}
+/* timeline */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.timeline .axis{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:var(--mblue);border-radius:2px}
+.tl{position:relative;display:flex;flex-direction:column}
+.tl .card{height:calc(50% - 26px);padding:14px 16px;gap:4px}
+.tl.up{justify-content:flex-start}
+.tl.down{justify-content:flex-end}
+.tl .tdot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--mblue)}
+.tl.th .tdot{background:var(--yel)}
+.tl.th .card{background:var(--lyel)}
+.year{font-size:28px;font-weight:700;color:var(--blue);line-height:1.2}
+.tl.th .year{color:var(--orange)}
+.tl p:not(.year){font-size:14px;line-height:1.45}
+/* infra flow */
+.flow{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 0 4px}
+.node{width:190px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.node p{font-size:14.5px;line-height:1.45}
+.bigdot{width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.bigdot .i{width:46px;height:46px}
+.bigdot.navy{background:var(--navy);color:var(--yel)}
+.bigdot.yel{background:var(--yel);color:var(--navy)}
+.flow-arrow{flex:1;height:4px;background:var(--mblue);margin-top:50px;position:relative;border-radius:2px;margin-left:-10px;margin-right:-10px}
+.flow-arrow::after{content:"";position:absolute;right:-2px;top:-7px;border:9px solid transparent;border-left:12px solid var(--mblue);border-right:0}
+.flow-arrow::before{content:"";position:absolute;left:0;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--yel);animation:travel 2.4s linear infinite}
+@keyframes travel{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 10px);opacity:0}}
+/* gif */
+.gif{border-radius:14px;overflow:hidden;background:#F4F7FD;box-shadow:0 8px 24px rgba(15,42,95,.14)}
+.gif img{display:block;width:100%;height:auto}
+.banner{border-radius:12px;padding:14px 22px;font-size:17px;color:var(--navy)}
+.banner.b{background:var(--lbg)}
+.banner.y{background:var(--lyel)}
+/* IP */
+.ipcard{gap:6px;justify-content:center}
+.iphead{font-size:34px;font-weight:700;color:var(--blue);line-height:1.2}
+.bits{font-size:19px;font-weight:600}
+.code{font-family:'JetBrains Mono',Consolas,monospace;font-size:17px;padding:8px 14px;border-radius:8px;background:#fff;color:var(--blue);margin:6px 0}
+.card.navy .code{background:var(--navy2);color:var(--yel)}
+/* DNS */
+.part{gap:14px}
+.chip{font-family:'JetBrains Mono',Consolas,monospace;font-size:17px;min-width:96px;text-align:center;padding:9px 12px;border-radius:10px;color:var(--navy)}
+.chip.b{background:var(--lbg)}.chip.y{background:var(--lyel)}
+.part p{font-size:15.5px}
+/* services */
+.svc{gap:4px}
+.svc .blue-i{width:32px;height:32px;color:var(--blue);margin-bottom:6px}
+/* URL */
+.url{padding:10px 18px;gap:0}
+.mono{font-family:'JetBrains Mono',Consolas,monospace;font-size:16px;color:var(--navy)}
+/* status table */
+table.status{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;border-radius:12px;overflow:hidden;border:1px solid #D5E0F3}
+.status th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-family:'Prompt',Tahoma,sans-serif;font-weight:600}
+.status td{padding:10px 14px;border-top:1px solid #E1E8F5;vertical-align:middle}
+.status tr:nth-child(even) td{background:#F7F9FE}
+.code-tag{display:inline-block;font-family:'JetBrains Mono',Consolas,monospace;font-size:13.5px;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.code-tag.ok{background:#DDF3E6;color:#14653F}.code-tag.re{background:var(--lbg);color:var(--blue)}.code-tag.cl{background:var(--lyel);color:#8A4B00}.code-tag.sv{background:#FBE1DA;color:#9C2F17}
+/* tiers */
+.tierhead{flex-direction:row;align-items:center;gap:14px;padding:16px 18px}
+.tier-i{width:44px;height:44px;flex:none}
+.card.y2 .tier-i{color:var(--navy)}
+.card.navy .tier-i,.card.blue .tier-i{color:var(--yel)}
+.card.navy .small,.card.blue .small{color:#DCE7FA}
+.tiers .stack{gap:10px}
+/* evolution */
+.evo .card{min-height:150px}
+.evonum{font-size:30px;font-weight:700;color:var(--blue);line-height:1.2}
+.card.navy .evonum{color:var(--yel)}
+.card.navy p{color:#fff}
+/* law */
+.law{gap:14px}
+.law-i{width:38px;height:38px;color:var(--yel);flex:none}
+.law ul{padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.law li{font-size:15.5px;line-height:1.55}
+.cols-8-4 .grid2 .card h3{margin-top:8px}
+/* summary */
+.sum{list-style:none;display:flex;flex-direction:column;gap:16px}
+.sum li{display:flex;gap:16px;align-items:flex-start}
+.sum .n{width:42px;height:42px;border-radius:50%;background:var(--yel);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Prompt';font-weight:700;font-size:19px;flex:none}
+.sum p{color:#fff;font-size:15.5px}
+.activity{gap:12px;justify-content:flex-start}
+.activity h3{color:var(--navy)}
+.term-i{width:36px;height:36px;color:var(--blue);flex:none}
+.cmd code{font-family:'JetBrains Mono',Consolas,monospace;font-size:16px;color:var(--blue)}
+.cmd p{color:var(--ink)}
+/* entrance animation */
+.slide.active .rise{animation:rise .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*90ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.active .rise,.sat,.orbit .core .i,.flow-arrow::before{animation:none}.slide{transition:none}}
+/* controls */
+.controls{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(10,30,69,.85);backdrop-filter:blur(6px);border-radius:999px;padding:5px 8px;color:#fff;font-family:'Prompt',Tahoma,sans-serif;font-size:14px;z-index:5;opacity:.35;transition:opacity .25s}
+.controls:hover,.controls:focus-within{opacity:1}
+.controls button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:6px 12px;border-radius:999px;font-size:15px}
+.controls #prev,.controls #next{font-size:24px;line-height:1;padding:2px 12px 6px}
+.controls button:hover{background:rgba(255,255,255,.14)}
+.controls button:focus-visible{outline:2px solid var(--yel)}
+#counter{min-width:64px;text-align:center}
+.progress{position:fixed;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.08);z-index:5}
+.progress span{display:block;height:100%;width:0;background:var(--yel);transition:width .4s}
+.notes-panel{position:fixed;right:16px;bottom:64px;width:min(420px,90vw);background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);z-index:6;font-size:15px;line-height:1.6}
+.notes-panel b{font-family:'Prompt';color:var(--navy);display:block;margin-bottom:4px}
+.notes-panel p{font-size:15px}
+
+.slide.center>h2+*{margin-top:auto}
+.slide.center>:nth-last-child(3){margin-bottom:auto}
+.slide.center .grow{flex:none}
+.grid2.grow,.grid3.grow,.grid4.grow,.grid5.grow{align-content:center}
+.cols-6-5{align-items:center}
+.activity{align-self:center}
+.sumwrap .sum{gap:22px}.sumwrap .sum h3{font-size:22px}.sumwrap .sum p{font-size:17px}.sumwrap .sum .n{width:50px;height:50px;font-size:22px}
+
+/* ===== HTML lesson additions ===== */
+code,.ic,kbd{font-family:'JetBrains Mono',Consolas,monospace}
+.ic{font-size:.9em;background:var(--lbg);color:var(--blue);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.card.navy .ic,.dark .ic{background:var(--navy2);color:var(--yel)}
+kbd{font-size:.85em;background:#fff;border:1px solid #C9D6F0;border-bottom-width:3px;border-radius:5px;padding:0 6px}
+/* code panel */
+.code{background:#0B1F47;color:#E8EEF9;border-radius:12px;padding:16px 18px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14.5px;line-height:1.65;white-space:pre;overflow:hidden;tab-size:2;margin:0}
+.code.tight{font-size:13.5px;line-height:1.6}
+.t-p{color:#7F93B8}.t-tag{color:#FFC72C;font-weight:600}.t-an{color:#8EC5FF}.t-av{color:#A8E6A1}.t-c{color:#7F93B8;font-style:italic}.t-d{color:#C9A0FF}
+/* demo layout */
+.demo{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+.demo-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lbl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--gray);font-family:'Prompt',Tahoma,sans-serif}
+.lbl .i{width:18px;height:18px;color:var(--blue)}
+.browser{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:2px solid var(--navy);background:#fff;box-shadow:0 8px 22px rgba(15,42,95,.12)}
+.browser iframe{flex:1;width:100%;border:0;background:#fff;min-height:120px}
+.bbar{display:flex;align-items:center;gap:6px;background:var(--navy);padding:8px 12px}
+.bbar span{width:10px;height:10px;border-radius:50%;background:#FF5F56}
+.bbar span:nth-child(2){background:var(--yel)}.bbar span:nth-child(3){background:#27C93F}
+.bbar p{margin-left:10px;flex:1;background:var(--navy2);color:#C9D6F0;border-radius:999px;font-size:12.5px;padding:2px 12px;font-family:'JetBrains Mono',Consolas,monospace}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px}
+.chip2{display:inline-flex;align-items:center;gap:8px;background:var(--lbg);border-radius:999px;padding:5px 14px 5px 6px;font-size:14.5px;color:var(--ink)}
+.chip2 code{background:var(--navy);color:var(--yel);border-radius:999px;padding:2px 10px;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border-radius:999px;padding:4px 12px;font-size:14px;color:var(--navy);font-family:'JetBrains Mono',Consolas,'Sarabun',monospace}
+.card.y .pill{background:#fff}
+/* cover code window */
+.codewin{position:relative;width:500px;flex:none;border-radius:16px;overflow:visible;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.codewin .bbar{border-radius:16px 16px 0 0;padding:12px 16px}
+.codewin .code.big{border-radius:0 0 16px 16px;font-size:19px;line-height:1.8;padding:24px 28px;min-height:300px;background:#0B1F47}
+.codewin .ln{display:inline-block;opacity:0;animation:typein .5s ease forwards;animation-delay:calc(var(--i)*380ms + 300ms)}
+@keyframes typein{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.caret{display:inline-block;width:10px;height:22px;background:var(--yel);vertical-align:-4px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.badge-code{position:absolute;right:-26px;bottom:-26px;width:92px;height:92px;border-radius:50%;background:var(--yel);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:bob 4s ease-in-out infinite}
+.badge-code .i{width:44px;height:44px;stroke-width:2.4}
+.cover h1{font-size:54px}
+/* trio */
+.trio{flex-direction:row;align-items:center;gap:16px;padding:16px 20px}
+.trio-i{width:40px;height:40px;flex:none;color:var(--navy)}
+.card.b .trio-i{color:var(--blue)}
+/* steps */
+.steps{display:flex;align-items:flex-start}
+.step{width:220px;flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
+.stepn{position:absolute;top:-6px;left:58px;width:30px;height:30px;border-radius:50%;background:var(--yel);color:var(--navy);font-family:'Prompt';font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;z-index:1}
+.step-i{width:76px;height:76px;padding:20px;border-radius:50%;background:var(--navy);color:var(--yel);stroke-width:2}
+.steps .flow-arrow{margin-top:36px}
+/* anatomy */
+.anat{display:flex;flex-direction:column;align-items:center;gap:14px}
+.anat-line{display:flex;font-family:'JetBrains Mono',Consolas,monospace;font-size:27px;background:#0B1F47;border-radius:14px;padding:18px 22px;color:#E8EEF9}
+.seg{padding:6px 4px;border-radius:8px}
+.s-open{background:rgba(255,199,44,.14);box-shadow:inset 0 -4px 0 var(--yel)}
+.s-content{color:#fff;font-family:'Sarabun',Tahoma,sans-serif;font-weight:600;box-shadow:inset 0 -4px 0 #A8E6A1;margin:0 4px}
+.s-close{background:rgba(142,197,255,.12);box-shadow:inset 0 -4px 0 #8EC5FF}
+.anat-labels{display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:14px;width:100%}
+.al{border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;font-size:15px;background:var(--lbg)}
+.al b{font-family:'Prompt';font-weight:600;color:var(--navy);font-size:17px}
+.l-open{border-top:4px solid var(--yel)}.l-content{border-top:4px solid #5FBF6B}.l-close{border-top:4px solid var(--mblue)}
+.anat-attr{font-size:16px;background:var(--lyel);border-radius:12px;padding:12px 18px;width:100%}
+.mono-line{font-family:'JetBrains Mono',Consolas,monospace;font-size:15px;display:flex;align-items:center;gap:8px;background:#0B1F47;color:#E8EEF9;border-radius:8px;padding:6px 12px}
+.mono-line .i{width:20px;height:20px;flex:none}
+.mono-line.ok .i{color:#5FD08A}.mono-line.bad .i{color:#FF7A6B}
+/* tree */
+.cols-code-tree{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
+.tree code{font-size:15px;font-weight:600}
+.node-html{border:2px solid var(--navy);border-radius:14px;padding:10px 12px 12px;background:#fff}
+.node-html>code{background:var(--navy);color:var(--yel);padding:2px 10px;border-radius:6px}
+.tree-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.node-head,.node-body{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.node-head{background:var(--lbg)}.node-body{background:var(--lyel)}
+.node-head>code,.node-body>code{align-self:flex-start;background:var(--blue);color:#fff;padding:1px 9px;border-radius:6px}
+.node-body>code{background:var(--orange)}
+.tn{font-size:13px;color:var(--gray);line-height:1.4}
+.leafs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.leafs code{background:#fff;border:1px solid #C9D6F0;border-radius:6px;padding:0 8px;font-size:13.5px;color:var(--navy)}
+.kp{padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15.5px}
+/* semantic wireframe */
+.wire{display:flex;flex-direction:column;gap:8px;background:#F4F7FD;border-radius:14px;padding:12px}
+.w{border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.w code{font-weight:600;font-size:15px}
+.w span{font-size:13.5px;color:var(--gray)}
+.w-header{background:var(--navy)}.w-header code{color:var(--yel)}.w-header span{color:#C9D6F0}
+.w-nav{background:var(--blue)}.w-nav code{color:#fff}.w-nav span{color:#DCE7FA}
+.w-mid{display:grid;grid-template-columns:2.2fr 1fr;gap:8px}
+.w-main{background:#fff;border:2px dashed var(--mblue);gap:6px}
+.w-article{background:var(--lyel)}.w-section{background:var(--lbg)}
+.w-aside{background:var(--yel)}.w-aside span{color:var(--navy)}
+.w-footer{background:var(--navy2)}.w-footer code{color:var(--yel)}.w-footer span{color:#C9D6F0}
+/* live editor */
+.demo.live{grid-template-columns:1fr 1fr;align-items:stretch}
+.demo.live .demo-col{min-height:0}
+.editor{flex:1;resize:none;border:0;outline:none;width:100%;min-height:0;caret-color:var(--yel)}
+.editor:focus{box-shadow:0 0 0 3px var(--yel)}
+.browser.fill{flex:1}
+.reset{display:inline-flex;align-items:center;gap:6px;background:var(--lbg);color:var(--navy);border:0;border-radius:999px;padding:8px 16px;font:600 15px 'Prompt',Tahoma,sans-serif;cursor:pointer}
+.reset:hover{background:var(--yel)}
+.reset .i{width:18px;height:18px}
+.banner .i{width:20px;height:20px;vertical-align:-4px;color:var(--blue)}
+.grid3>.card .dot{margin-bottom:6px}
+.sumwrap{display:flex;align-items:center;gap:40px}
+.sumwrap .sum{flex:1}
+.sum-art{position:relative;width:380px;height:380px;flex:none;order:2}
+.sum-art .ring{position:absolute;inset:0;border-radius:50%;background:var(--blue)}
+.sum-art .core{position:absolute;inset:60px;border-radius:50%;background:var(--yel);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.sum-art .core .i{width:120px;height:120px;stroke-width:2.2}
+.mono-line span{white-space:pre}
+.wire{align-self:start}
+/* ===== expansion ===== */
+.timeline.t7{grid-template-columns:repeat(7,1fr);gap:10px}
+.timeline.t7 .card{padding:12px 12px}
+.timeline.t7 .year{font-size:24px}
+.timeline.t7 h3{font-size:16px}
+.timeline.t7 p:not(.year){font-size:13.5px}
+.i.inl{width:20px;height:20px;vertical-align:-4px;color:var(--blue);margin-right:2px}
+.card.y .i.inl{color:var(--orange)}
+.node h3{font-size:18px}
+/* emmet */
+.emmet{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.em-row{display:flex;align-items:center;gap:12px;background:var(--lbg);border-radius:12px;padding:10px 14px}
+.em-row:first-child{grid-column:1/-1}
+.em-abbr{background:var(--navy);color:var(--yel);font-weight:600;font-size:17px;border-radius:8px;padding:6px 12px;white-space:nowrap}
+.em-tab{display:flex;align-items:center;gap:4px;color:var(--gray);flex:none}
+.em-tab .i{width:18px;height:18px}
+.code.mini{font-size:13px;line-height:1.5;padding:8px 12px;border-radius:8px;flex:1}
+.card .code.mini{margin:4px 0}
+/* attr grid */
+.attr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.attr{background:var(--lbg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.attr code{align-self:flex-start;background:var(--navy);color:var(--yel);border-radius:6px;padding:1px 10px;font-weight:600;font-size:15px}
+.attr:nth-child(even){background:var(--lyel)}
+/* head slide */
+.tabmock{display:flex;align-items:center;gap:10px;background:#DCE5F5;border-radius:12px 12px 0 0;padding:10px 14px;width:85%;border-bottom:3px solid var(--blue)}
+.tabmock .fav{width:26px;height:26px;border-radius:6px;background:var(--yel);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.tabmock .fav .i{width:16px;height:16px}
+.tabtitle{flex:1;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.tabmock .x{color:var(--gray)}
+.cap{font-size:13.5px;color:var(--gray);margin-top:-8px}
+.serp{border:1px solid #D5E0F3;border-radius:12px;padding:12px 16px;background:#fff;box-shadow:0 4px 14px rgba(15,42,95,.08)}
+.s-url{font-size:13px;color:#3C6E47}
+.s-title{font-size:19px;color:#1A47B8;font-weight:600;font-family:'Sarabun',Tahoma,sans-serif}
+.s-desc{font-size:14.5px;color:var(--gray)}
+/* entities */
+.ent-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ent{background:var(--lbg);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.ent code{font-size:15px;color:var(--blue);font-weight:600}
+.ent-r{font-family:'Prompt';font-size:28px;font-weight:700;color:var(--navy);line-height:1.2}
+.ent:nth-child(even){background:var(--lyel)}
+/* paths */
+.ftree{font-size:17px;line-height:1.75}
+.fd{color:#FFC72C;font-weight:600}.fh{color:#8EC5FF}.fi{color:#A8E6A1}
+.path{display:grid;grid-template-columns:1fr;gap:2px;background:var(--lbg);border-radius:12px;padding:10px 16px}
+.path code{font-size:17px;font-weight:600;color:var(--navy);background:#fff;border-radius:6px;padding:3px 10px;justify-self:start}
+.path:nth-child(odd){background:var(--lyel)}
+.banner.small-b{font-size:15px;padding:10px 16px}
+/* quiz */
+.quiz{gap:16px}
+.qcard{gap:10px;padding:16px 18px}
+.qcard h3{display:flex;gap:10px;align-items:flex-start;font-size:17.5px}
+.qn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--yel);display:flex;align-items:center;justify-content:center;font-size:15px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #D5E0F3;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;transition:border-color .2s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--yel)}
+.opt .ol{width:24px;height:24px;border-radius:50%;background:var(--lbg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+.opt code{font-size:15px}
+.opt.correct{background:#DDF3E6;border-color:#2E9E5B}
+.opt.correct .ol{background:#2E9E5B;color:#fff}
+.opt.wrong{background:#FBE1DA;border-color:#D9533A}
+.opt.wrong .ol{background:#D9533A;color:#fff}
+.opt:disabled{cursor:default}
+.fb{min-height:22px;font-weight:600}
+.fb.ok{color:#1E7A45}.fb.no{color:#B23A22}
+.score{font-family:'Prompt';font-weight:600;font-size:18px;background:var(--yel);color:var(--navy);border-radius:999px;padding:6px 18px}
+.timeline.t7{flex:none;height:440px;margin:auto 0}
+</style>
+</head>
+<body>
+<main class="viewport">
+ <div class="deck" id="deck">
+<section class="slide dark cover" id="s1" aria-label="สไลด์ 1 จาก 30" >
+
+<div class="cover-text">
+  <h1>การพัฒนาเว็บ<br>ด้วยภาษา HTML เบื้องต้น</h1>
+  <p class="cover-sub">Introduction to HTML</p>
+  <p class="hint">กด → หรือปัดหน้าจอเพื่อเริ่ม</p>
+</div>
+<div class="codewin" aria-hidden="true">
+  <div class="bbar dark"><span></span><span></span><span></span><p>index.html</p></div>
+  <pre class="code big"><span class="ln" style="--i:0"><span class="t-d">&lt;!DOCTYPE html&gt;</span></span>
+<span class="ln" style="--i:1"><span class="t-p">&lt;</span><span class="t-tag">html</span> <span class="t-an">lang</span>=<span class="t-av">"th"</span><span class="t-p">&gt;</span></span>
+<span class="ln" style="--i:2"><span class="t-p">&lt;</span><span class="t-tag">body</span><span class="t-p">&gt;</span></span>
+<span class="ln" style="--i:3">  <span class="t-p">&lt;</span><span class="t-tag">h1</span><span class="t-p">&gt;</span>สวัสดี HTML<span class="t-p">&lt;/</span><span class="t-tag">h1</span><span class="t-p">&gt;</span></span>
+<span class="ln" style="--i:4">  <span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>เว็บเพจแรกของฉัน<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></span>
+<span class="ln" style="--i:5"><span class="t-p">&lt;/</span><span class="t-tag">body</span><span class="t-p">&gt;</span></span>
+<span class="ln" style="--i:6"><span class="t-p">&lt;/</span><span class="t-tag">html</span><span class="t-p">&gt;</span></span><span class="caret"></span></pre>
+  <span class="badge-code"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg></span>
+</div>
+
+<aside class="notes" hidden>แนะนำบทเรียน: วันนี้นักศึกษาจะเขียนเว็บเพจแรกได้ด้วยตัวเอง ใช้เพียงโปรแกรมแก้ไขข้อความและเว็บเบราว์เซอร์</aside>
+</section>
+<section class="slide center" id="s2" aria-label="สไลด์ 2 จาก 30" aria-hidden="true">
+
+<h2>วัตถุประสงค์การเรียนรู้</h2>
+<p class="lead muted">เมื่อจบบทเรียนนี้ นักศึกษาสามารถ</p>
+<div class="grid4">
+<div class="card b rise" style="--i:0"><div class="row between"><span class="dot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg></span><span class="num">01</span></div><h3>อธิบายความหมาย</h3><p>และบทบาทของ HTML ในการพัฒนาเว็บ</p></div><div class="card y rise" style="--i:1"><div class="row between"><span class="dot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg></span><span class="num">02</span></div><h3>เขียนโครงสร้าง</h3><p>เอกสาร HTML ที่ถูกต้องตามมาตรฐาน</p></div><div class="card b rise" style="--i:2"><div class="row between"><span class="dot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="18" height="7" x="3" y="3" rx="1" /><rect width="9" height="7" x="3" y="14" rx="1" /><rect width="5" height="7" x="16" y="14" rx="1" /></svg></span><span class="num">03</span></div><h3>ใช้แท็กพื้นฐาน</h3><p>ข้อความ รายการ ลิงก์ รูปภาพ สื่อ ตาราง และฟอร์ม</p></div><div class="card y rise" style="--i:3"><div class="row between"><span class="dot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></svg></span><span class="num">04</span></div><h3>สร้างและเผยแพร่เว็บเพจ</h3><p>อย่างมีความหมาย ตรวจสอบได้ และนำขึ้นอินเทอร์เน็ต</p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>2 / 30</span></footer>
+<aside class="notes" hidden>ตลอดบทเรียนจะสร้างหน้า “ประวัติส่วนตัว” ทีละส่วน มีหน้าให้ลองเขียนเอง และแบบทดสอบท้ายบท</aside>
+</section>
+<section class="slide " id="s3" aria-label="สไลด์ 3 จาก 30" aria-hidden="true">
+
+<h2>HTML คืออะไร</h2>
+<div class="cols-5-4">
+ <div class="card navy rise"><p class="big hl-y">HyperText Markup Language</p>
+  <p>ภาษามาร์กอัป (Markup Language) ที่ใช้ <b class="hl-y">“แท็ก”</b> บอกเบราว์เซอร์ว่าเนื้อหาแต่ละส่วนคืออะไร เช่น หัวเรื่อง ย่อหน้า รูปภาพ หรือลิงก์</p>
+  <p class="soft small">HTML ไม่ใช่ภาษาโปรแกรม เพราะไม่มีการคำนวณหรือเงื่อนไข แต่ทำหน้าที่ “บอกโครงสร้าง” ของเนื้อหา</p></div>
+ <div class="stack">
+  <div class="row item rise" style="--i:1"><span class="dot light"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" /><path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" /><path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" /><path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" /><path d="M9 6v12" /></svg></span><div><h3>HyperText</h3><p class="small">ข้อความที่เชื่อมโยงไปยังเอกสารอื่นได้ด้วยลิงก์</p></div></div>
+  <div class="row item rise" style="--i:2"><span class="dot light"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z" /><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193" /><circle cx="10.5" cy="6.5" r=".5" fill="currentColor" /></svg></span><div><h3>Markup</h3><p class="small">การกำกับเนื้อหาด้วยแท็ก เช่น <code class="ic">&lt;h1&gt;</code> <code class="ic">&lt;p&gt;</code></p></div></div>
+  <div class="row item rise" style="--i:3"><span class="dot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg></span><div><h3>ความเป็นมา</h3><p class="small">Tim Berners-Lee สร้างขึ้นราวปี 1990–1991 ปัจจุบันคือ HTML Living Standard ดูแลโดย WHATWG</p></div></div>
+ </div>
+</div>
+<h3>เว็บหนึ่งหน้า ใช้ 3 ภาษาทำงานร่วมกัน</h3>
+<div class="grid3">
+ <div class="card y2 trio rise" style="--i:4"><svg class="i trio-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><div><h3>HTML = โครงสร้างของบ้าน</h3><p class="small">เสา ผนัง ห้อง = หัวเรื่อง ย่อหน้า รูปภาพ</p></div></div><div class="card b trio rise" style="--i:5"><svg class="i trio-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg><div><h3>CSS = การตกแต่งบ้าน</h3><p class="small">สี ตัวอักษร การจัดวาง</p></div></div><div class="card b trio rise" style="--i:6"><svg class="i trio-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg><div><h3>JavaScript = ระบบไฟฟ้าในบ้าน</h3><p class="small">การโต้ตอบ เช่น กดปุ่มแล้วมีบางอย่างเกิดขึ้น</p></div></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>3 / 30</span></footer>
+<aside class="notes" hidden>เน้นว่าบทนี้เรียนเฉพาะ HTML ซึ่งเป็นพื้นฐานที่สุด CSS และ JavaScript จะต่อยอดในบทถัดไป</aside>
+</section>
+<section class="slide " id="s4" aria-label="สไลด์ 4 จาก 30" aria-hidden="true">
+
+<h2>วิวัฒนาการของ HTML</h2>
+<div class="timeline t7 grow">
+ <div class="axis"></div>
+ <div class="tl up  rise" style="--i:0"><div class="card"><p class="year">1991</p><h3>HTML ฉบับแรก</h3><p>Tim Berners-Lee เผยแพร่รายการแท็กชุดแรกสำหรับเว็บ</p></div><span class="tdot"></span></div><div class="tl down  rise" style="--i:1"><div class="card"><p class="year">1995</p><h3>HTML 2.0</h3><p>มาตรฐานฉบับแรกอย่างเป็นทางการ (IETF)</p></div><span class="tdot"></span></div><div class="tl up  rise" style="--i:2"><div class="card"><p class="year">1997</p><h3>HTML 3.2</h3><p>W3C เริ่มดูแลมาตรฐาน เพิ่มตารางและอื่น ๆ</p></div><span class="tdot"></span></div><div class="tl down  rise" style="--i:3"><div class="card"><p class="year">1999</p><h3>HTML 4.01</h3><p>แยกการตกแต่งไปให้ CSS</p></div><span class="tdot"></span></div><div class="tl up  rise" style="--i:4"><div class="card"><p class="year">2000</p><h3>XHTML 1.0</h3><p>เขียน HTML ด้วยกฎเข้มงวดแบบ XML</p></div><span class="tdot"></span></div><div class="tl down th rise" style="--i:5"><div class="card"><p class="year">2014</p><h3>HTML5</h3><p>แท็กเชิงความหมาย เสียง วิดีโอ และฟอร์มแบบใหม่</p></div><span class="tdot"></span></div><div class="tl up th rise" style="--i:6"><div class="card"><p class="year">2019</p><h3>Living Standard</h3><p>W3C และ WHATWG ใช้มาตรฐานเดียวที่ปรับปรุงต่อเนื่อง</p></div><span class="tdot"></span></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>4 / 30</span></footer>
+<aside class="notes" hidden>ปัจจุบันไม่มีเลขเวอร์ชันแล้ว เรียกว่า HTML Living Standard แต่คนทั่วไปยังนิยมเรียกว่า HTML5 สิ่งที่เรียนวันนี้คือมาตรฐานปัจจุบัน</aside>
+</section>
+<section class="slide center" id="s5" aria-label="สไลด์ 5 จาก 30" aria-hidden="true">
+
+<h2>เบราว์เซอร์แสดงผล HTML อย่างไร</h2>
+<div class="flow">
+ <div class="node rise" style="--i:0"><span class="bigdot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg></span><h3>ไฟล์ HTML</h3><p>ข้อความธรรมดาที่มีแท็ก ส่งมาจากเซิร์ฟเวอร์</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="node rise" style="--i:1"><span class="bigdot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 8h8" /><path d="M7 12h10" /><path d="M7 16h6" /></svg></span><h3>อ่านแท็ก (Parse)</h3><p>เบราว์เซอร์อ่านโค้ดทีละส่วน ตั้งแต่บนลงล่าง</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="node rise" style="--i:2"><span class="bigdot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg></span><h3>สร้าง DOM Tree</h3><p>จัดอิลิเมนต์เป็นโครงสร้างต้นไม้ในหน่วยความจำ</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="node rise" style="--i:3"><span class="bigdot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg></span><h3>แสดงผล (Render)</h3><p>รวมกับ CSS แล้ววาดออกมาเป็นหน้าเว็บ</p></div>
+</div>
+<div class="grid3">
+ <div class="card b sm rise" style="--i:4"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg> ดูโค้ดต้นฉบับ</h3><p class="small">คลิกขวา › View Page Source หรือ <kbd>Ctrl</kbd>+<kbd>U</kbd></p></div>
+ <div class="card b sm rise" style="--i:5"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m13 13.5 2-2.5-2-2.5" /><path d="m21 21-4.3-4.3" /><path d="M9 8.5 7 11l2 2.5" /><circle cx="11" cy="11" r="8" /></svg> ตรวจดู DOM</h3><p class="small">คลิกขวา › Inspect หรือ <kbd>F12</kbd> แท็บ Elements</p></div>
+ <div class="card y sm rise" style="--i:6"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg> เบราว์เซอร์ให้อภัยข้อผิดพลาด</h3><p class="small">โค้ดผิดยังแสดงผลได้ แต่หน้าตาอาจไม่ตรงใจ จึงควรเขียนให้ถูกต้อง</p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>5 / 30</span></footer>
+<aside class="notes" hidden>ชวนนักศึกษาเปิดเว็บไซต์ใดก็ได้ แล้วเปรียบเทียบ View Page Source กับ Elements ใน DevTools</aside>
+</section>
+<section class="slide center" id="s6" aria-label="สไลด์ 6 จาก 30" aria-hidden="true">
+
+<h2>เครื่องมือและขั้นตอนการทำงาน</h2>
+<div class="grid2">
+ <div class="card b rise"><div class="row item"><span class="dot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg></span><div><h3 class="xl">โปรแกรมแก้ไขข้อความ</h3><p>เช่น <b>Visual Studio Code</b> (แนะนำ ฟรี) หรือ Notepad ที่มีในเครื่อง</p></div></div></div>
+ <div class="card y rise" style="--i:1"><div class="row item"><span class="dot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><div><h3 class="xl">เว็บเบราว์เซอร์</h3><p>Chrome, Edge, Firefox หรือ Safari กด <kbd>F12</kbd> เปิด DevTools เพื่อตรวจสอบโค้ด</p></div></div></div>
+</div>
+<div class="steps">
+ <div class="step rise" style="--i:2"><span class="stepn">1</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg><h3>เขียนโค้ด</h3><p class="small">พิมพ์แท็ก HTML ในโปรแกรมแก้ไข</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="step rise" style="--i:3"><span class="stepn">2</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg><h3>บันทึกไฟล์</h3><p class="small">ตั้งชื่อ index.html เข้ารหัส UTF-8</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="step rise" style="--i:4"><span class="stepn">3</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M14 4.1 12 6" /><path d="m5.1 8-2.9-.8" /><path d="m6 12-1.9 2" /><path d="M7.2 2.2 8 5.1" /><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /></svg><h3>เปิดด้วยเบราว์เซอร์</h3><p class="small">ดับเบิลคลิกไฟล์ หรือลากไปวาง</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="step rise" style="--i:5"><span class="stepn">4</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg><h3>แก้ไขแล้วรีเฟรช</h3><p class="small">บันทึก แล้วกด F5 เพื่อดูผลใหม่</p></div>
+</div>
+<div class="banner y"><b>เคล็ดลับ:</b> ตั้งชื่อไฟล์เป็นภาษาอังกฤษตัวพิมพ์เล็ก ไม่เว้นวรรค เช่น <code class="ic">about-me.html</code> และหน้าแรกของเว็บมักชื่อ <code class="ic">index.html</code></div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>6 / 30</span></footer>
+<aside class="notes" hidden>สาธิตสดใน VS Code: สร้างโฟลเดอร์ project พิมพ์ ! แล้วกด Tab จะได้โครงสร้าง HTML อัตโนมัติ (Emmet)</aside>
+</section>
+<section class="slide center" id="s7" aria-label="สไลด์ 7 จาก 30" aria-hidden="true">
+
+<h2>เขียนเร็วขึ้นด้วย VS Code และ Emmet</h2>
+<p class="lead">Emmet เป็นตัวช่วยที่มีใน VS Code อยู่แล้ว พิมพ์คำย่อ แล้วกด <kbd>Tab</kbd> จะขยายเป็นโค้ดเต็มให้อัตโนมัติ</p>
+<div class="emmet">
+ <div class="em-row rise" style="--i:0"><code class="em-abbr">!</code><span class="em-tab"><kbd>Tab</kbd><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><p class="small">&lt;!DOCTYPE html&gt; พร้อม head และ body ครบชุด</p></div><div class="em-row rise" style="--i:1"><code class="em-abbr">ul&gt;li*3</code><span class="em-tab"><kbd>Tab</kbd><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><pre class="code mini"><code><span class="t-p">&lt;</span><span class="t-tag">ul</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">ul</span><span class="t-p">&gt;</span></code></pre></div><div class="em-row rise" style="--i:2"><code class="em-abbr">p.intro</code><span class="em-tab"><kbd>Tab</kbd><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><pre class="code mini"><code><span class="t-p">&lt;</span><span class="t-tag">p</span> <span class="t-an">class</span>=<span class="t-av">"intro"</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></code></pre></div><div class="em-row rise" style="--i:3"><code class="em-abbr">h1+p</code><span class="em-tab"><kbd>Tab</kbd><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><pre class="code mini"><code><span class="t-p">&lt;</span><span class="t-tag">h1</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">h1</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></code></pre></div><div class="em-row rise" style="--i:4"><code class="em-abbr">a:link</code><span class="em-tab"><kbd>Tab</kbd><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><pre class="code mini"><code><span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"http://"</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span></code></pre></div>
+</div>
+<div class="grid3">
+ <div class="card b sm"><h3>Live Server</h3><p class="small">ส่วนเสริม (Extension) ที่รีเฟรชเบราว์เซอร์ให้อัตโนมัติทุกครั้งที่บันทึก</p></div>
+ <div class="card b sm"><h3>จัดรูปแบบโค้ด</h3><p class="small"><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> จัดย่อหน้าให้อัตโนมัติ (Windows)</p></div>
+ <div class="card y sm"><h3>ใส่คอมเมนต์</h3><p class="small"><kbd>Ctrl</kbd>+<kbd>/</kbd> ใส่หรือเอาคอมเมนต์ออกจากบรรทัดที่เลือก</p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>7 / 30</span></footer>
+<aside class="notes" hidden>สาธิตสด: พิมพ์ ! แล้วกด Tab ในไฟล์ .html ใหม่ จากนั้นลอง ul&gt;li*5 ให้นักศึกษาทำตาม บน macOS ใช้ Shift+Option+F และ Cmd+/</aside>
+</section>
+<section class="slide center" id="s8" aria-label="สไลด์ 8 จาก 30" aria-hidden="true">
+
+<h2>ส่วนประกอบของแท็กและอิลิเมนต์</h2>
+<div class="anat">
+ <div class="anat-line">
+  <span class="seg s-open rise" style="--i:0"><span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"https://www.npru.ac.th"</span><span class="t-p">&gt;</span></span><span class="seg s-content rise" style="--i:1">มหาวิทยาลัย</span><span class="seg s-close rise" style="--i:2"><span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span></span>
+ </div>
+ <div class="anat-labels">
+  <div class="al l-open rise" style="--i:3"><b>แท็กเปิด</b><span>ระบุชื่อแท็ก และใส่แอตทริบิวต์ได้</span></div>
+  <div class="al l-content rise" style="--i:4"><b>เนื้อหา</b><span>สิ่งที่แสดงผล</span></div>
+  <div class="al l-close rise" style="--i:5"><b>แท็กปิด</b><span>มี / นำหน้าชื่อแท็ก</span></div>
+ </div>
+ <div class="anat-attr rise" style="--i:6"><b>แอตทริบิวต์ (Attribute)</b> ข้อมูลเพิ่มเติมของแท็ก เขียนในรูป <code class="ic">ชื่อ="ค่า"</code> เช่น <code class="ic">href</code> บอกปลายทางของลิงก์ · ทั้งหมดตั้งแต่แท็กเปิดถึงแท็กปิด เรียกว่า <b>อิลิเมนต์ (Element)</b></div>
+</div>
+<div class="grid2">
+ <div class="card b rise" style="--i:7"><h3>แท็กที่ไม่มีแท็กปิด (Void Element)</h3><div class="pills"><code class="pill">&lt;br&gt;</code><code class="pill">&lt;hr&gt;</code><code class="pill">&lt;img&gt;</code><code class="pill">&lt;input&gt;</code><code class="pill">&lt;meta&gt;</code></div></div>
+ <div class="card y rise" style="--i:8"><h3>การซ้อนแท็กต้องปิดตามลำดับ</h3>
+  <p class="mono-line ok"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span><span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">strong</span><span class="t-p">&gt;</span>ถูกต้อง<span class="t-p">&lt;/</span><span class="t-tag">strong</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></span></p>
+  <p class="mono-line bad"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg><span><span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">strong</span><span class="t-p">&gt;</span>ผิด<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">strong</span><span class="t-p">&gt;</span></span></p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>8 / 30</span></footer>
+<aside class="notes" hidden>ให้นักศึกษาชี้ส่วนประกอบในโค้ดตัวอย่างอื่น ๆ ชื่อแท็กไม่สนใจตัวพิมพ์ใหญ่เล็ก แต่นิยมเขียนตัวพิมพ์เล็ก</aside>
+</section>
+<section class="slide " id="s9" aria-label="สไลด์ 9 จาก 30" aria-hidden="true">
+
+<h2>อิลิเมนต์แบบ Block และ Inline</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">div</span><span class="t-p">&gt;</span>บล็อกที่ 1 (div)<span class="t-p">&lt;/</span><span class="t-tag">div</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">div</span><span class="t-p">&gt;</span>บล็อกที่ 2 (div)<span class="t-p">&lt;/</span><span class="t-tag">div</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>ข้อความที่มี <span class="t-p">&lt;</span><span class="t-tag">span</span><span class="t-p">&gt;</span>span<span class="t-p">&lt;/</span><span class="t-tag">span</span><span class="t-p">&gt;</span> และ
+   <span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"#"</span><span class="t-p">&gt;</span>ลิงก์<span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span> อยู่ในบรรทัดเดียวกัน<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">h3</span><span class="t-p">&gt;</span>หัวเรื่องก็เป็น Block<span class="t-p">&lt;/</span><span class="t-tag">h3</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:280px"><div class="bbar"><span></span><span></span><span></span><p>block-inline.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}div,p,h3{background:#EEF3FC;outline:2px dashed #1F5FBF;padding:6px 8px;margin:8px 0}span,a{background:#FFF1C8;outline:2px dashed #E07B1E}</style></head><body><div>บล็อกที่ 1 (div)</div>
+<div>บล็อกที่ 2 (div)</div>
+<p>ข้อความที่มี <span>span</span> และ
+   <a href=&quot;#&quot;>ลิงก์</a> อยู่ในบรรทัดเดียวกัน</p>
+<h3>หัวเรื่องก็เป็น Block</h3></body></html>"></iframe></div></div></div>
+<div class="grid2">
+ <div class="card b sm"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /></svg> Block</h3><p class="small">ขึ้นบรรทัดใหม่เสมอ และกว้างเต็มพื้นที่ เช่น <code class="ic">div</code> <code class="ic">p</code> <code class="ic">h1</code> <code class="ic">ul</code> <code class="ic">table</code> <code class="ic">form</code></p></div>
+ <div class="card y sm"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M14 21h1" /><path d="M14 3h1" /><path d="M19 3a2 2 0 0 1 2 2" /><path d="M21 14v1" /><path d="M21 19a2 2 0 0 1-2 2" /><path d="M21 9v1" /><path d="M3 14v1" /><path d="M3 9v1" /><path d="M5 21a2 2 0 0 1-2-2" /><path d="M5 3a2 2 0 0 0-2 2" /><path d="M7 12h10" /><path d="M7 16h6" /><path d="M7 8h8" /><path d="M9 21h1" /><path d="M9 3h1" /></svg> Inline</h3><p class="small">อยู่ในบรรทัดเดียวกับข้อความ กว้างเท่าเนื้อหา เช่น <code class="ic">span</code> <code class="ic">a</code> <code class="ic">strong</code> <code class="ic">em</code> <code class="ic">img</code></p></div>
+</div>
+<p class="note"><code class="ic">&lt;div&gt;</code> และ <code class="ic">&lt;span&gt;</code> ไม่มีความหมายในตัว ใช้เป็น “กล่อง” สำหรับจัดกลุ่มเพื่อตกแต่งด้วย CSS · เส้นประในตัวอย่างใส่ไว้ให้เห็นขอบเขตเท่านั้น</p>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>9 / 30</span></footer>
+<aside class="notes" hidden>ความเข้าใจเรื่อง Block/Inline สำคัญมากเมื่อเริ่มเรียน CSS เพราะกำหนดวิธีจัดวางอิลิเมนต์</aside>
+</section>
+<section class="slide " id="s10" aria-label="สไลด์ 10 จาก 30" aria-hidden="true">
+
+<h2>แอตทริบิวต์ที่ใช้ได้กับทุกแท็ก</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">p</span> <span class="t-an">id</span>=<span class="t-av">"intro"</span> <span class="t-an">class</span>=<span class="t-av">"highlight"</span>
+   <span class="t-an">title</span>=<span class="t-av">"ข้อความที่แสดงเมื่อชี้เมาส์"</span><span class="t-p">&gt;</span>
+  ลองชี้เมาส์ที่ข้อความนี้
+<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span> <span class="t-an">class</span>=<span class="t-av">"highlight"</span><span class="t-p">&gt;</span>class ใช้ซ้ำได้หลายอิลิเมนต์<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span> <span class="t-an">style</span>=<span class="t-av">"color: #1F5FBF;"</span><span class="t-p">&gt;</span>style กำหนดรูปแบบเฉพาะจุด<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span> <span class="t-an">lang</span>=<span class="t-av">"en"</span><span class="t-p">&gt;</span>This paragraph is in English.<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:270px"><div class="bbar"><span></span><span></span><span></span><p>attributes.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}.highlight{background:#FFF1C8;padding:4px 10px;border-radius:6px}</style></head><body><p id=&quot;intro&quot; class=&quot;highlight&quot;
+   title=&quot;ข้อความที่แสดงเมื่อชี้เมาส์&quot;>
+  ลองชี้เมาส์ที่ข้อความนี้
+</p>
+<p class=&quot;highlight&quot;>class ใช้ซ้ำได้หลายอิลิเมนต์</p>
+<p style=&quot;color: #1F5FBF;&quot;>style กำหนดรูปแบบเฉพาะจุด</p>
+<p lang=&quot;en&quot;>This paragraph is in English.</p></body></html>"></iframe></div></div></div>
+<div class="attr-grid">
+ <div class="attr rise" style="--i:0"><code>id</code><p class="small">ชื่อเฉพาะ ห้ามซ้ำในหน้าเดียวกัน ใช้กับลิงก์ # และ JavaScript</p></div><div class="attr rise" style="--i:1"><code>class</code><p class="small">ชื่อกลุ่ม ใช้ซ้ำได้ ใช้อ้างอิงใน CSS</p></div><div class="attr rise" style="--i:2"><code>title</code><p class="small">ข้อความอธิบายเมื่อชี้เมาส์</p></div><div class="attr rise" style="--i:3"><code>style</code><p class="small">ใส่ CSS ให้อิลิเมนต์นั้นโดยตรง</p></div><div class="attr rise" style="--i:4"><code>lang</code><p class="small">ระบุภาษาของเนื้อหาส่วนนั้น</p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>10 / 30</span></footer>
+<aside class="notes" hidden>class highlight ในตัวอย่างมีการกำหนดสีพื้นด้วย CSS ไว้ในกรอบผลลัพธ์ เพื่อให้เห็นว่า class ใช้กับหลายอิลิเมนต์ได้</aside>
+</section>
+<section class="slide center" id="s11" aria-label="สไลด์ 11 จาก 30" aria-hidden="true">
+
+<h2>โครงสร้างพื้นฐานของเอกสาร HTML</h2>
+<div class="cols-code-tree">
+ <div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg> index.html</p><pre class="code tight"><code><span class="t-d">&lt;!DOCTYPE html&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">html</span> <span class="t-an">lang</span>=<span class="t-av">"th"</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">head</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">meta</span> <span class="t-an">charset</span>=<span class="t-av">"UTF-8"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">meta</span> <span class="t-an">name</span>=<span class="t-av">"viewport"</span> <span class="t-an">content</span>=<span class="t-av">"width=device-width, initial-scale=1.0"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">title</span><span class="t-p">&gt;</span>ประวัติส่วนตัว<span class="t-p">&lt;/</span><span class="t-tag">title</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">head</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">body</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">h1</span><span class="t-p">&gt;</span>สวัสดีชาวโลก<span class="t-p">&lt;/</span><span class="t-tag">h1</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>นี่คือเว็บเพจแรกของฉัน<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">body</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">html</span><span class="t-p">&gt;</span></code></pre></div>
+ <div class="stack">
+  <div class="tree rise" style="--i:1">
+   <div class="node-html"><code>html</code>
+    <div class="tree-row">
+     <div class="node-head"><code>head</code><span class="tn">ข้อมูลของหน้า (ไม่แสดงผล)</span><div class="leafs"><code>meta</code><code>meta</code><code>title</code></div></div>
+     <div class="node-body"><code>body</code><span class="tn">เนื้อหาที่แสดงบนหน้าจอ</span><div class="leafs"><code>h1</code><code>p</code></div></div>
+    </div>
+   </div>
+  </div>
+  <ul class="kp rise" style="--i:2">
+   <li><code class="ic">&lt;!DOCTYPE html&gt;</code> บอกว่าเป็น HTML5</li>
+   <li><code class="ic">lang="th"</code> บอกภาษาของหน้า</li>
+   <li><code class="ic">charset="UTF-8"</code> ให้แสดงภาษาไทยได้ถูกต้อง</li>
+   <li><code class="ic">&lt;title&gt;</code> ข้อความบนแท็บเบราว์เซอร์</li>
+  </ul>
+ </div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>11 / 30</span></footer>
+<aside class="notes" hidden>อธิบายว่าแท็กซ้อนกันเป็นโครงสร้างต้นไม้ (DOM Tree) html เป็นราก head และ body เป็นลูก meta viewport ช่วยให้แสดงผลบนมือถือได้พอดี</aside>
+</section>
+<section class="slide " id="s12" aria-label="สไลด์ 12 จาก 30" aria-hidden="true">
+
+<h2>ส่วน &lt;head&gt; และ Meta Tags</h2>
+<div class="cols-code-tree">
+ <div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg> ส่วน head ของ index.html</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">head</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">meta</span> <span class="t-an">charset</span>=<span class="t-av">"UTF-8"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">meta</span> <span class="t-an">name</span>=<span class="t-av">"viewport"</span>
+        <span class="t-an">content</span>=<span class="t-av">"width=device-width, initial-scale=1.0"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">meta</span> <span class="t-an">name</span>=<span class="t-av">"description"</span>
+        <span class="t-an">content</span>=<span class="t-av">"ประวัติและผลงานของสมใจ รักเรียน"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">title</span><span class="t-p">&gt;</span>สมใจ รักเรียน | ประวัติส่วนตัว<span class="t-p">&lt;/</span><span class="t-tag">title</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">link</span> <span class="t-an">rel</span>=<span class="t-av">"icon"</span> <span class="t-an">href</span>=<span class="t-av">"images/favicon.png"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">link</span> <span class="t-an">rel</span>=<span class="t-av">"stylesheet"</span> <span class="t-an">href</span>=<span class="t-av">"css/style.css"</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">head</span><span class="t-p">&gt;</span></code></pre></div>
+ <div class="stack">
+  <div class="tabmock rise" style="--i:1"><span class="fav"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg></span><span class="tabtitle">สมใจ รักเรียน | ประวัติส่วนตัว</span><span class="x">×</span></div>
+  <p class="cap">↑ title และ favicon แสดงบนแท็บเบราว์เซอร์</p>
+  <div class="serp rise" style="--i:2"><p class="s-url">www.example.com › profile</p><p class="s-title">สมใจ รักเรียน | ประวัติส่วนตัว</p><p class="s-desc">ประวัติและผลงานของสมใจ รักเรียน</p></div>
+  <p class="cap">↑ title และ description มักแสดงในผลการค้นหา</p>
+  <ul class="kp rise" style="--i:3">
+   <li><code class="ic">viewport</code> ให้หน้าเว็บพอดีจอมือถือ</li>
+   <li><code class="ic">link rel="stylesheet"</code> เชื่อมไฟล์ CSS</li>
+  </ul>
+ </div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>12 / 30</span></footer>
+<aside class="notes" hidden>เนื้อหาใน head ไม่แสดงบนหน้าเว็บโดยตรง แต่สำคัญต่อการแสดงผลบนมือถือ การค้นหา และการแชร์ลิงก์ title ที่ดีควรสั้น กระชับ และไม่ซ้ำกันในแต่ละหน้า</aside>
+</section>
+<section class="slide " id="s13" aria-label="สไลด์ 13 จาก 30" aria-hidden="true">
+
+<h2>หัวเรื่องและย่อหน้า</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">h1</span><span class="t-p">&gt;</span>ประวัติส่วนตัว<span class="t-p">&lt;/</span><span class="t-tag">h1</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">h2</span><span class="t-p">&gt;</span>ข้อมูลทั่วไป<span class="t-p">&lt;/</span><span class="t-tag">h2</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">h3</span><span class="t-p">&gt;</span>งานอดิเรก<span class="t-p">&lt;/</span><span class="t-tag">h3</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>สวัสดีครับ ผมชื่อสมใจ รักเรียน
+   เป็นนักศึกษาชั้นปีที่ 2<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>บรรทัดแรก<span class="t-p">&lt;</span><span class="t-tag">br</span><span class="t-p">&gt;</span>บรรทัดที่สอง<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">hr</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>ย่อหน้าหลังเส้นคั่น<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:360px"><div class="bbar"><span></span><span></span><span></span><p>profile.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}</style></head><body><h1>ประวัติส่วนตัว</h1>
+<h2>ข้อมูลทั่วไป</h2>
+<h3>งานอดิเรก</h3>
+<p>สวัสดีครับ ผมชื่อสมใจ รักเรียน
+   เป็นนักศึกษาชั้นปีที่ 2</p>
+<p>บรรทัดแรก<br>บรรทัดที่สอง</p>
+<hr>
+<p>ย่อหน้าหลังเส้นคั่น</p></body></html>"></iframe></div></div></div>
+<div class="chips"><span class="chip2"><code>&lt;h1&gt;–&lt;h6&gt;</code>หัวเรื่อง 6 ระดับ</span><span class="chip2"><code>&lt;p&gt;</code>ย่อหน้า</span><span class="chip2"><code>&lt;br&gt;</code>ขึ้นบรรทัดใหม่</span><span class="chip2"><code>&lt;hr&gt;</code>เส้นคั่นเนื้อหา</span></div>
+<p class="note">สังเกต: การขึ้นบรรทัดหรือเว้นวรรคหลายครั้งในโค้ด เบราว์เซอร์จะแสดงเป็นช่องว่างเพียงช่องเดียว</p>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>13 / 30</span></footer>
+<aside class="notes" hidden>แนวปฏิบัติ: หนึ่งหน้าควรมี h1 หนึ่งเดียวเป็นหัวเรื่องหลัก และไม่ข้ามระดับหัวเรื่อง เช่น จาก h1 ไป h4 ไม่ควรใช้ h เพียงเพื่อให้ตัวอักษรใหญ่ ขนาดให้กำหนดด้วย CSS</aside>
+</section>
+<section class="slide " id="s14" aria-label="สไลด์ 14 จาก 30" aria-hidden="true">
+
+<h2>การจัดรูปแบบข้อความ</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">strong</span><span class="t-p">&gt;</span>สำคัญ:<span class="t-p">&lt;/</span><span class="t-tag">strong</span><span class="t-p">&gt;</span> ส่งงานภายในวันศุกร์<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>คำนี้<span class="t-p">&lt;</span><span class="t-tag">em</span><span class="t-p">&gt;</span>เน้นน้ำเสียง<span class="t-p">&lt;/</span><span class="t-tag">em</span><span class="t-p">&gt;</span> คำนี้<span class="t-p">&lt;</span><span class="t-tag">mark</span><span class="t-p">&gt;</span>ไฮไลต์<span class="t-p">&lt;/</span><span class="t-tag">mark</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>สูตรน้ำ H<span class="t-p">&lt;</span><span class="t-tag">sub</span><span class="t-p">&gt;</span>2<span class="t-p">&lt;/</span><span class="t-tag">sub</span><span class="t-p">&gt;</span>O และ 10<span class="t-p">&lt;</span><span class="t-tag">sup</span><span class="t-p">&gt;</span>2<span class="t-p">&lt;/</span><span class="t-tag">sup</span><span class="t-p">&gt;</span> = 100<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>ราคา <span class="t-p">&lt;</span><span class="t-tag">del</span><span class="t-p">&gt;</span>500<span class="t-p">&lt;/</span><span class="t-tag">del</span><span class="t-p">&gt;</span> <span class="t-p">&lt;</span><span class="t-tag">ins</span><span class="t-p">&gt;</span>399<span class="t-p">&lt;/</span><span class="t-tag">ins</span><span class="t-p">&gt;</span> บาท<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">small</span><span class="t-p">&gt;</span>หมายเหตุ: ราคานี้รวมภาษีแล้ว<span class="t-p">&lt;/</span><span class="t-tag">small</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:300px"><div class="bbar"><span></span><span></span><span></span><p>format.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}</style></head><body><p><strong>สำคัญ:</strong> ส่งงานภายในวันศุกร์</p>
+<p>คำนี้<em>เน้นน้ำเสียง</em> คำนี้<mark>ไฮไลต์</mark></p>
+<p>สูตรน้ำ H<sub>2</sub>O และ 10<sup>2</sup> = 100</p>
+<p>ราคา <del>500</del> <ins>399</ins> บาท</p>
+<p><small>หมายเหตุ: ราคานี้รวมภาษีแล้ว</small></p></body></html>"></iframe></div></div></div>
+<div class="chips"><span class="chip2"><code>&lt;strong&gt;</code>ข้อความสำคัญ (ตัวหนา)</span><span class="chip2"><code>&lt;em&gt;</code>เน้น (ตัวเอียง)</span><span class="chip2"><code>&lt;mark&gt;</code>ไฮไลต์</span><span class="chip2"><code>&lt;sub&gt; &lt;sup&gt;</code>ตัวห้อย / ตัวยก</span><span class="chip2"><code>&lt;del&gt; &lt;ins&gt;</code>ลบ / เพิ่ม</span><span class="chip2"><code>&lt;small&gt;</code>ข้อความเล็ก</span></div>
+<p class="note"><code class="ic">&lt;b&gt;</code> และ <code class="ic">&lt;i&gt;</code> ให้ผลหน้าตาคล้ายกัน แต่ <code class="ic">&lt;strong&gt;</code> และ <code class="ic">&lt;em&gt;</code> บอก “ความหมาย” ด้วย โปรแกรมอ่านหน้าจอจึงเน้นเสียงได้</p>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>14 / 30</span></footer>
+<aside class="notes" hidden>ชวนสังเกตความแตกต่างระหว่างแท็กเชิงความหมายกับแท็กเชิงรูปแบบ</aside>
+</section>
+<section class="slide " id="s15" aria-label="สไลด์ 15 จาก 30" aria-hidden="true">
+
+<h2>คอมเมนต์และอักขระพิเศษ</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-c">&lt;!-- คอมเมนต์: ข้อความนี้ไม่แสดงบนหน้าเว็บ --&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>แท็กย่อหน้าเขียนว่า &amp;lt;p&amp;gt;<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>บริษัท A &amp;amp; B<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>ราคา&amp;nbsp;100&amp;nbsp;บาท<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>&amp;copy; 2026 สมใจ รักเรียน<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>เขาพูดว่า &amp;quot;สวัสดี&amp;quot;<span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:290px"><div class="bbar"><span></span><span></span><span></span><p>entities.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}</style></head><body><!-- คอมเมนต์: ข้อความนี้ไม่แสดงบนหน้าเว็บ -->
+<p>แท็กย่อหน้าเขียนว่า &amp;lt;p&amp;gt;</p>
+<p>บริษัท A &amp;amp; B</p>
+<p>ราคา&amp;nbsp;100&amp;nbsp;บาท</p>
+<p>&amp;copy; 2026 สมใจ รักเรียน</p>
+<p>เขาพูดว่า &amp;quot;สวัสดี&amp;quot;</p></body></html>"></iframe></div></div></div>
+<div class="ent-grid">
+ <div class="ent rise" style="--i:0"><code>&amp;lt;</code><span class="ent-r">&lt;</span><span class="small">น้อยกว่า</span></div><div class="ent rise" style="--i:1"><code>&amp;gt;</code><span class="ent-r">&gt;</span><span class="small">มากกว่า</span></div><div class="ent rise" style="--i:2"><code>&amp;amp;</code><span class="ent-r">&amp;</span><span class="small">แอมเพอร์แซนด์</span></div><div class="ent rise" style="--i:3"><code>&amp;nbsp;</code><span class="ent-r">␣</span><span class="small">ช่องว่างไม่ตัดบรรทัด</span></div><div class="ent rise" style="--i:4"><code>&amp;copy;</code><span class="ent-r">©</span><span class="small">ลิขสิทธิ์</span></div><div class="ent rise" style="--i:5"><code>&amp;quot;</code><span class="ent-r">"</span><span class="small">อัญประกาศ</span></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>15 / 30</span></footer>
+<aside class="notes" hidden>อักขระ &lt; และ &gt; เป็นเครื่องหมายของแท็ก ถ้าต้องการแสดงเป็นตัวอักษรจึงต้องใช้ entity คอมเมนต์ยังมองเห็นได้เมื่อเปิด View Page Source อย่าใส่ข้อมูลลับในคอมเมนต์</aside>
+</section>
+<section class="slide " id="s16" aria-label="สไลด์ 16 จาก 30" aria-hidden="true">
+
+<h2>รายการ (List)</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">h3</span><span class="t-p">&gt;</span>วิชาที่ลงทะเบียน<span class="t-p">&lt;/</span><span class="t-tag">h3</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">ul</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span>การออกแบบเว็บไซต์<span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span>กราฟิกเพื่อการศึกษา<span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">ul</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">h3</span><span class="t-p">&gt;</span>ขั้นตอนส่งงาน<span class="t-p">&lt;/</span><span class="t-tag">h3</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">ol</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span>บันทึกไฟล์ index.html<span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span>ทดสอบบนเบราว์เซอร์
+    <span class="t-p">&lt;</span><span class="t-tag">ul</span><span class="t-p">&gt;</span>
+      <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span>Chrome<span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+      <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span>Firefox<span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;/</span><span class="t-tag">ul</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">li</span><span class="t-p">&gt;</span>อัปโหลดขึ้นระบบ<span class="t-p">&lt;/</span><span class="t-tag">li</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">ol</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:430px"><div class="bbar"><span></span><span></span><span></span><p>list.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}h3{margin:6px 0}ul,ol{margin:4px 0}</style></head><body><h3>วิชาที่ลงทะเบียน</h3>
+<ul>
+  <li>การออกแบบเว็บไซต์</li>
+  <li>กราฟิกเพื่อการศึกษา</li>
+</ul>
+<h3>ขั้นตอนส่งงาน</h3>
+<ol>
+  <li>บันทึกไฟล์ index.html</li>
+  <li>ทดสอบบนเบราว์เซอร์
+    <ul>
+      <li>Chrome</li>
+      <li>Firefox</li>
+    </ul>
+  </li>
+  <li>อัปโหลดขึ้นระบบ</li>
+</ol></body></html>"></iframe></div></div></div>
+<div class="chips"><span class="chip2"><code>&lt;ul&gt;</code>รายการแบบไม่มีลำดับ (จุด)</span><span class="chip2"><code>&lt;ol&gt;</code>รายการแบบมีลำดับ (ตัวเลข)</span><span class="chip2"><code>&lt;li&gt;</code>แต่ละรายการ</span><span class="chip2"><code>&lt;ol type="A"&gt;</code>เปลี่ยนเป็นตัวอักษร</span></div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>16 / 30</span></footer>
+<aside class="notes" hidden>การซ้อนรายการ ต้องวาง ul หรือ ol ใหม่ไว้ “ภายใน” li ไม่ใช่ต่อจาก li</aside>
+</section>
+<section class="slide " id="s17" aria-label="สไลด์ 17 จาก 30" aria-hidden="true">
+
+<h2>ลิงก์ (Hyperlink)</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"https://www.npru.ac.th"</span><span class="t-p">&gt;</span>เว็บไซต์มหาวิทยาลัย<span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"about.html"</span><span class="t-p">&gt;</span>เกี่ยวกับฉัน<span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"https://www.npru.ac.th"</span> <span class="t-an">target</span>=<span class="t-av">"_blank"</span><span class="t-p">&gt;</span>
+   เปิดในแท็บใหม่<span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"mailto:student@example.com"</span><span class="t-p">&gt;</span>ส่งอีเมลถึงฉัน<span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">a</span> <span class="t-an">href</span>=<span class="t-av">"#contact"</span><span class="t-p">&gt;</span>ไปยังส่วนติดต่อ<span class="t-p">&lt;/</span><span class="t-tag">a</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:270px"><div class="bbar"><span></span><span></span><span></span><p>links.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}</style></head><body><p><a href=&quot;https://www.npru.ac.th&quot;>เว็บไซต์มหาวิทยาลัย</a></p>
+<p><a href=&quot;about.html&quot;>เกี่ยวกับฉัน</a></p>
+<p><a href=&quot;https://www.npru.ac.th&quot; target=&quot;_blank&quot;>
+   เปิดในแท็บใหม่</a></p>
+<p><a href=&quot;mailto:student@example.com&quot;>ส่งอีเมลถึงฉัน</a></p>
+<p><a href=&quot;#contact&quot;>ไปยังส่วนติดต่อ</a></p></body></html>"></iframe></div></div></div>
+<div class="grid3">
+ <div class="card b sm"><h3>Absolute URL</h3><p class="small">ที่อยู่เต็ม ใช้ลิงก์ไปเว็บอื่น เช่น <code class="ic">https://www.npru.ac.th</code></p></div>
+ <div class="card b sm"><h3>Relative URL</h3><p class="small">อ้างอิงจากตำแหน่งไฟล์ปัจจุบัน เช่น <code class="ic">about.html</code> <code class="ic">images/a.jpg</code></p></div>
+ <div class="card y sm"><h3>ลิงก์ภายในหน้า</h3><p class="small">ใช้ <code class="ic">#</code> ตามด้วย id ของอิลิเมนต์ เช่น <code class="ic">id="contact"</code></p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>17 / 30</span></footer>
+<aside class="notes" hidden>ลองคลิกลิงก์ในกรอบผลลัพธ์ได้ ลิงก์จะเปิดในแท็บใหม่ ข้อความลิงก์ควรสื่อปลายทาง หลีกเลี่ยงคำว่า “คลิกที่นี่”</aside>
+</section>
+<section class="slide " id="s18" aria-label="สไลด์ 18 จาก 30" aria-hidden="true">
+
+<h2>การจัดโฟลเดอร์และเส้นทางไฟล์ (Path)</h2>
+<div class="cols-5-6">
+ <div class="stack">
+  <p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /><path d="M3 5a2 2 0 0 0 2 2h3" /><path d="M3 3v13a2 2 0 0 0 2 2h3" /></svg> โครงสร้างโฟลเดอร์เว็บไซต์</p>
+  <pre class="code ftree rise"><span class="fd">my-website/</span>
+├── <span class="fh">index.html</span>
+├── <span class="fh">about.html</span>
+├── <span class="fd">images/</span>
+│   └── <span class="fi">profile.jpg</span>
+└── <span class="fd">pages/</span>
+    └── <span class="fh">contact.html</span></pre>
+  <div class="banner y small-b"><b>ข้อควรระวัง:</b> อย่าใช้ที่อยู่ในเครื่อง เช่น <code class="ic">C:\Users\...</code> และเซิร์ฟเวอร์ส่วนใหญ่ถือว่าตัวพิมพ์ใหญ่-เล็กต่างกัน</div>
+ </div>
+ <div class="stack">
+  <div class="path rise" style="--i:1"><p class="small">จาก <b>index.html</b> ไปรูปใน images</p><code>images/profile.jpg</code><span class="small muted">เข้าไปในโฟลเดอร์ย่อย</span></div><div class="path rise" style="--i:2"><p class="small">จาก <b>index.html</b> ไปหน้าใน pages</p><code>pages/contact.html</code><span class="small muted">เข้าไปในโฟลเดอร์ย่อย</span></div><div class="path rise" style="--i:3"><p class="small">จาก <b>pages/contact.html</b> ไปกลับหน้าแรก</p><code>../index.html</code><span class="small muted">../ ถอยออกไป 1 ระดับ</span></div><div class="path rise" style="--i:4"><p class="small">จาก <b>pages/contact.html</b> ไปรูปใน images</p><code>../images/profile.jpg</code><span class="small muted">ถอยออก แล้วเข้าโฟลเดอร์ images</span></div>
+ </div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>18 / 30</span></footer>
+<aside class="notes" hidden>ให้นักศึกษาสร้างโครงสร้างโฟลเดอร์นี้จริงในเครื่อง แล้วทดลองลิงก์ไปมาระหว่างหน้า ข้อผิดพลาดที่พบบ่อยที่สุดคือรูปไม่แสดงเพราะเส้นทางผิด</aside>
+</section>
+<section class="slide " id="s19" aria-label="สไลด์ 19 จาก 30" aria-hidden="true">
+
+<h2>รูปภาพ</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">img</span> <span class="t-an">src</span>=<span class="t-av">"images/sample.svg"</span>
+     <span class="t-an">alt</span>=<span class="t-av">"ภาพวิวภูเขาและพระอาทิตย์"</span>
+     <span class="t-an">width</span>=<span class="t-av">"320"</span> <span class="t-an">height</span>=<span class="t-av">"180"</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:260px"><div class="bbar"><span></span><span></span><span></span><p>image.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}</style></head><body><img src=&quot;images/sample.svg&quot;
+     alt=&quot;ภาพวิวภูเขาและพระอาทิตย์&quot;
+     width=&quot;320&quot; height=&quot;180&quot;></body></html>"></iframe></div></div></div>
+<div class="grid2">
+ <div class="card b sm"><h3>แอตทริบิวต์สำคัญ</h3><p class="small"><code class="ic">src</code> ที่อยู่ไฟล์ภาพ · <code class="ic">alt</code> คำอธิบายภาพ (จำเป็นสำหรับผู้พิการทางสายตา และแสดงแทนเมื่อภาพโหลดไม่ได้) · <code class="ic">width</code>/<code class="ic">height</code> ขนาดเป็นพิกเซล</p></div>
+ <div class="card y sm"><h3>ชนิดไฟล์ภาพบนเว็บ</h3><div class="pills"><span class="pill">JPG ภาพถ่าย</span><span class="pill">PNG ภาพโปร่งใส</span><span class="pill">GIF ภาพเคลื่อนไหว</span><span class="pill">SVG ภาพเวกเตอร์</span><span class="pill">WebP ไฟล์เล็ก</span></div></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>19 / 30</span></footer>
+<aside class="notes" hidden>แท็ก img เป็น void element ไม่มีแท็กปิด ควรระบุ width และ height เพื่อไม่ให้หน้าเว็บกระตุกขณะโหลด และเขียน alt ให้อธิบายสิ่งที่อยู่ในภาพ</aside>
+</section>
+<section class="slide " id="s20" aria-label="สไลด์ 20 จาก 30" aria-hidden="true">
+
+<h2>เสียง วิดีโอ และการฝังเนื้อหา</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">video</span> <span class="t-an">src</span>=<span class="t-av">"media/intro.mp4"</span> <span class="t-an">controls</span>
+       <span class="t-an">width</span>=<span class="t-av">"320"</span> <span class="t-an">poster</span>=<span class="t-av">"images/sample.svg"</span><span class="t-p">&gt;</span>
+  เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
+<span class="t-p">&lt;/</span><span class="t-tag">video</span><span class="t-p">&gt;</span>
+
+<span class="t-p">&lt;</span><span class="t-tag">audio</span> <span class="t-an">src</span>=<span class="t-av">"media/song.mp3"</span> <span class="t-an">controls</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">audio</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:300px"><div class="bbar"><span></span><span></span><span></span><p>media.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}video,audio{display:block;margin:6px 0 12px;max-width:100%}</style></head><body><video src=&quot;media/intro.mp4&quot; controls
+       width=&quot;320&quot; poster=&quot;images/sample.svg&quot;>
+  เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
+</video>
+
+<audio src=&quot;media/song.mp3&quot; controls></audio></body></html>"></iframe></div></div></div>
+<div class="grid2">
+ <div class="card b sm"><h3>แอตทริบิวต์ที่ใช้บ่อย</h3><p class="small"><code class="ic">controls</code> แสดงปุ่มควบคุม · <code class="ic">poster</code> ภาพหน้าปกวิดีโอ · <code class="ic">loop</code> เล่นวน · <code class="ic">muted</code> ปิดเสียง · <code class="ic">autoplay</code> เล่นอัตโนมัติ (ส่วนใหญ่ต้องปิดเสียงด้วย)</p></div>
+ <div class="card y sm"><h3>ฝังเนื้อหาจากเว็บอื่นด้วย &lt;iframe&gt;</h3><pre class="code mini"><code><span class="t-p">&lt;</span><span class="t-tag">iframe</span> <span class="t-an">src</span>=<span class="t-av">"https://www.youtube.com/embed/รหัสวิดีโอ"</span>
+        <span class="t-an">width</span>=<span class="t-av">"560"</span> <span class="t-an">height</span>=<span class="t-av">"315"</span> <span class="t-an">title</span>=<span class="t-av">"วิดีโอบทเรียน"</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">iframe</span><span class="t-p">&gt;</span></code></pre><p class="small">คัดลอกโค้ดได้จากปุ่ม “แชร์ › ฝัง” ของ YouTube หรือ Google Maps</p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>20 / 30</span></footer>
+<aside class="notes" hidden>ตัวอย่างวิดีโอแสดงเฉพาะภาพหน้าปก เพราะไม่มีไฟล์ intro.mp4 จริง ชนิดไฟล์ที่รองรับกว้างที่สุดคือ MP4 สำหรับวิดีโอ และ MP3 สำหรับเสียง</aside>
+</section>
+<section class="slide " id="s21" aria-label="สไลด์ 21 จาก 30" aria-hidden="true">
+
+<h2>ตาราง</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">table</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">caption</span><span class="t-p">&gt;</span>ตารางเรียน<span class="t-p">&lt;/</span><span class="t-tag">caption</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">th</span><span class="t-p">&gt;</span>วัน<span class="t-p">&lt;/</span><span class="t-tag">th</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">th</span><span class="t-p">&gt;</span>วิชา<span class="t-p">&lt;/</span><span class="t-tag">th</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">th</span><span class="t-p">&gt;</span>ห้อง<span class="t-p">&lt;/</span><span class="t-tag">th</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>จันทร์<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>HTML เบื้องต้น<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>401<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>พุธ<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">td</span> <span class="t-an">colspan</span>=<span class="t-av">"2"</span><span class="t-p">&gt;</span>ศึกษาดูงานนอกสถานที่<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">table</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:330px"><div class="bbar"><span></span><span></span><span></span><p>table.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}table{border-collapse:collapse}caption{font-weight:600;margin-bottom:6px}th,td{border:1px solid #9AAAC4;padding:6px 12px;text-align:left}th{background:#EEF3FC}</style></head><body><table>
+  <caption>ตารางเรียน</caption>
+  <tr>
+    <th>วัน</th><th>วิชา</th><th>ห้อง</th>
+  </tr>
+  <tr>
+    <td>จันทร์</td><td>HTML เบื้องต้น</td><td>401</td>
+  </tr>
+  <tr>
+    <td>พุธ</td><td colspan=&quot;2&quot;>ศึกษาดูงานนอกสถานที่</td>
+  </tr>
+</table></body></html>"></iframe></div></div></div>
+<div class="chips"><span class="chip2"><code>&lt;table&gt;</code>ตาราง</span><span class="chip2"><code>&lt;tr&gt;</code>แถว</span><span class="chip2"><code>&lt;th&gt;</code>หัวตาราง</span><span class="chip2"><code>&lt;td&gt;</code>ช่องข้อมูล</span><span class="chip2"><code>&lt;caption&gt;</code>ชื่อตาราง</span><span class="chip2"><code>colspan / rowspan</code>รวมช่อง</span></div>
+<p class="note">เส้นและสีของตารางในตัวอย่างกำหนดด้วย CSS ตารางควรใช้แสดงข้อมูล ไม่ใช่ใช้จัดหน้าเว็บ</p>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>21 / 30</span></footer>
+<aside class="notes" hidden>colspan รวมคอลัมน์ในแนวนอน rowspan รวมแถวในแนวตั้ง ตารางใหญ่ควรแบ่งส่วนด้วย thead และ tbody</aside>
+</section>
+<section class="slide " id="s22" aria-label="สไลด์ 22 จาก 30" aria-hidden="true">
+
+<h2>ตารางขั้นสูง: แบ่งส่วนและรวมแถว</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">table</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">thead</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">tr</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">th</span><span class="t-p">&gt;</span>เวลา<span class="t-p">&lt;/</span><span class="t-tag">th</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">th</span><span class="t-p">&gt;</span>จันทร์<span class="t-p">&lt;/</span><span class="t-tag">th</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">th</span><span class="t-p">&gt;</span>อังคาร<span class="t-p">&lt;/</span><span class="t-tag">th</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">thead</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">tbody</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+      <span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>09:00<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span>
+      <span class="t-p">&lt;</span><span class="t-tag">td</span> <span class="t-an">rowspan</span>=<span class="t-av">"2"</span><span class="t-p">&gt;</span>HTML (2 คาบ)<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span>
+      <span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>คณิตศาสตร์<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;/</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">tr</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>10:00<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">td</span><span class="t-p">&gt;</span>ภาษาอังกฤษ<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">tbody</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">tfoot</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">tr</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">td</span> <span class="t-an">colspan</span>=<span class="t-av">"3"</span><span class="t-p">&gt;</span>รวม 4 คาบ<span class="t-p">&lt;/</span><span class="t-tag">td</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">tr</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">tfoot</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">table</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:300px"><div class="bbar"><span></span><span></span><span></span><p>table2.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}table{border-collapse:collapse}th,td{border:1px solid #9AAAC4;padding:6px 12px;text-align:left}thead th{background:#0F2A5F;color:#fff}tfoot td{background:#FFF1C8;font-weight:600}td[rowspan]{background:#EEF3FC}</style></head><body><table>
+  <thead>
+    <tr><th>เวลา</th><th>จันทร์</th><th>อังคาร</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>09:00</td>
+      <td rowspan=&quot;2&quot;>HTML (2 คาบ)</td>
+      <td>คณิตศาสตร์</td>
+    </tr>
+    <tr><td>10:00</td><td>ภาษาอังกฤษ</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan=&quot;3&quot;>รวม 4 คาบ</td></tr>
+  </tfoot>
+</table></body></html>"></iframe></div></div></div>
+<div class="chips"><span class="chip2"><code>&lt;thead&gt;</code>ส่วนหัวตาราง</span><span class="chip2"><code>&lt;tbody&gt;</code>ส่วนเนื้อหา</span><span class="chip2"><code>&lt;tfoot&gt;</code>ส่วนท้าย สรุปผล</span><span class="chip2"><code>rowspan="2"</code>รวม 2 แถวในแนวตั้ง</span><span class="chip2"><code>colspan="3"</code>รวม 3 คอลัมน์ในแนวนอน</span></div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>22 / 30</span></footer>
+<aside class="notes" hidden>เมื่อใช้ rowspan แถวถัดไปจะมีช่องน้อยลง เพราะช่องที่ถูกรวมกินพื้นที่ลงมาแล้ว ให้นักศึกษาลองนับจำนวน td ในแต่ละแถว</aside>
+</section>
+<section class="slide " id="s23" aria-label="สไลด์ 23 จาก 30" aria-hidden="true">
+
+<h2>ฟอร์มรับข้อมูล</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">form</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span> <span class="t-an">for</span>=<span class="t-av">"name"</span><span class="t-p">&gt;</span>ชื่อ<span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"text"</span> <span class="t-an">id</span>=<span class="t-av">"name"</span> <span class="t-an">placeholder</span>=<span class="t-av">"กรอกชื่อ"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span> <span class="t-an">for</span>=<span class="t-av">"email"</span><span class="t-p">&gt;</span>อีเมล<span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"email"</span> <span class="t-an">id</span>=<span class="t-av">"email"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">p</span><span class="t-p">&gt;</span>ชั้นปี:
+    <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"radio"</span> <span class="t-an">name</span>=<span class="t-av">"year"</span><span class="t-p">&gt;</span> ปี 1<span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"radio"</span> <span class="t-an">name</span>=<span class="t-av">"year"</span> <span class="t-an">checked</span><span class="t-p">&gt;</span> ปี 2<span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">p</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span><span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"checkbox"</span><span class="t-p">&gt;</span> รับข่าวสาร<span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">button</span> <span class="t-an">type</span>=<span class="t-av">"submit"</span><span class="t-p">&gt;</span>ส่งข้อมูล<span class="t-p">&lt;/</span><span class="t-tag">button</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">form</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:420px"><div class="bbar"><span></span><span></span><span></span><p>form.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}input[type=text],input[type=email]{display:block;margin:4px 0 10px;padding:6px 8px;width:240px;font:inherit}p{margin:4px 0 8px}button{display:block;margin-top:12px;font:inherit;padding:6px 16px}</style></head><body><form>
+  <label for=&quot;name&quot;>ชื่อ</label>
+  <input type=&quot;text&quot; id=&quot;name&quot; placeholder=&quot;กรอกชื่อ&quot;>
+  <label for=&quot;email&quot;>อีเมล</label>
+  <input type=&quot;email&quot; id=&quot;email&quot;>
+  <p>ชั้นปี:
+    <label><input type=&quot;radio&quot; name=&quot;year&quot;> ปี 1</label>
+    <label><input type=&quot;radio&quot; name=&quot;year&quot; checked> ปี 2</label>
+  </p>
+  <label><input type=&quot;checkbox&quot;> รับข่าวสาร</label>
+  <button type=&quot;submit&quot;>ส่งข้อมูล</button>
+</form></body></html>"></iframe></div></div></div>
+<div class="chips"><span class="chip2"><code>type="text"</code>ข้อความ</span><span class="chip2"><code>"email"</code>อีเมล</span><span class="chip2"><code>"password"</code>รหัสผ่าน</span><span class="chip2"><code>"radio"</code>เลือกหนึ่ง</span><span class="chip2"><code>"checkbox"</code>เลือกได้หลาย</span><span class="chip2"><code>&lt;select&gt;</code>รายการเลือก</span><span class="chip2"><code>&lt;textarea&gt;</code>ข้อความยาว</span></div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>23 / 30</span></footer>
+<aside class="notes" hidden>ลองพิมพ์และคลิกในกรอบผลลัพธ์ได้ แต่ปุ่มส่งถูกปิดไว้ในสไลด์ การนำข้อมูลไปประมวลผลจริงต้องใช้ฝั่งเซิร์ฟเวอร์ label ที่ผูกกับ input ด้วย for/id ช่วยให้คลิกที่ข้อความแล้วเลือกช่องได้</aside>
+</section>
+<section class="slide " id="s24" aria-label="สไลด์ 24 จาก 30" aria-hidden="true">
+
+<h2>ฟอร์มขั้นสูง: ชนิดข้อมูลและการตรวจสอบ</h2>
+<div class="demo"><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> โค้ด HTML</p><pre class="code "><code><span class="t-p">&lt;</span><span class="t-tag">form</span> <span class="t-an">action</span>=<span class="t-av">"/register"</span> <span class="t-an">method</span>=<span class="t-av">"post"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span>วันเกิด <span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"date"</span> <span class="t-an">name</span>=<span class="t-av">"birth"</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span>อายุ <span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"number"</span> <span class="t-an">name</span>=<span class="t-av">"age"</span>
+                    <span class="t-an">min</span>=<span class="t-av">"15"</span> <span class="t-an">max</span>=<span class="t-av">"60"</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span>คณะ
+    <span class="t-p">&lt;</span><span class="t-tag">select</span> <span class="t-an">name</span>=<span class="t-av">"faculty"</span><span class="t-p">&gt;</span>
+      <span class="t-p">&lt;</span><span class="t-tag">option</span><span class="t-p">&gt;</span>ครุศาสตร์<span class="t-p">&lt;/</span><span class="t-tag">option</span><span class="t-p">&gt;</span>
+      <span class="t-p">&lt;</span><span class="t-tag">option</span><span class="t-p">&gt;</span>วิทยาศาสตร์และเทคโนโลยี<span class="t-p">&lt;/</span><span class="t-tag">option</span><span class="t-p">&gt;</span>
+    <span class="t-p">&lt;/</span><span class="t-tag">select</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span>แนะนำตัว
+    <span class="t-p">&lt;</span><span class="t-tag">textarea</span> <span class="t-an">name</span>=<span class="t-av">"bio"</span> <span class="t-an">rows</span>=<span class="t-av">"2"</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">textarea</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">label</span><span class="t-p">&gt;</span>สีที่ชอบ <span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"color"</span> <span class="t-an">name</span>=<span class="t-av">"color"</span><span class="t-p">&gt;</span><span class="t-p">&lt;/</span><span class="t-tag">label</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">input</span> <span class="t-an">type</span>=<span class="t-av">"email"</span> <span class="t-an">name</span>=<span class="t-av">"email"</span> <span class="t-an">required</span>
+         <span class="t-an">placeholder</span>=<span class="t-av">"อีเมล (จำเป็นต้องกรอก)"</span><span class="t-p">&gt;</span>
+  <span class="t-p">&lt;</span><span class="t-tag">button</span><span class="t-p">&gt;</span>ส่งข้อมูล<span class="t-p">&lt;/</span><span class="t-tag">button</span><span class="t-p">&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-tag">form</span><span class="t-p">&gt;</span></code></pre></div><div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์บนเบราว์เซอร์</p><div class="browser" style="height:440px"><div class="bbar"><span></span><span></span><span></span><p>register.html</p></div><iframe title="ผลลัพธ์จากโค้ดตัวอย่าง" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="<!DOCTYPE html><html lang=&quot;th&quot;><head><meta charset=&quot;utf-8&quot;><base target=&quot;_blank&quot;><link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&amp;display=swap&quot;><style>body{font-family:'Sarabun',Tahoma,sans-serif;margin:14px 18px;font-size:16px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}label{display:block;margin:6px 0}textarea{display:block;width:260px;font:inherit}input[type=email]{width:260px;padding:5px;font:inherit}button{margin-top:10px;font:inherit;padding:5px 14px}input,select{font:inherit}</style></head><body><form action=&quot;/register&quot; method=&quot;post&quot;>
+  <label>วันเกิด <input type=&quot;date&quot; name=&quot;birth&quot;></label>
+  <label>อายุ <input type=&quot;number&quot; name=&quot;age&quot;
+                    min=&quot;15&quot; max=&quot;60&quot;></label>
+  <label>คณะ
+    <select name=&quot;faculty&quot;>
+      <option>ครุศาสตร์</option>
+      <option>วิทยาศาสตร์และเทคโนโลยี</option>
+    </select>
+  </label>
+  <label>แนะนำตัว
+    <textarea name=&quot;bio&quot; rows=&quot;2&quot;></textarea></label>
+  <label>สีที่ชอบ <input type=&quot;color&quot; name=&quot;color&quot;></label>
+  <input type=&quot;email&quot; name=&quot;email&quot; required
+         placeholder=&quot;อีเมล (จำเป็นต้องกรอก)&quot;>
+  <button>ส่งข้อมูล</button>
+</form></body></html>"></iframe></div></div></div>
+<div class="chips"><span class="chip2"><code>action</code>ส่งข้อมูลไปที่ใด</span><span class="chip2"><code>method</code>get หรือ post</span><span class="chip2"><code>name</code>ชื่อข้อมูลที่ส่ง</span><span class="chip2"><code>required</code>บังคับกรอก</span><span class="chip2"><code>min / max</code>ช่วงค่าที่รับได้</span><span class="chip2"><code>placeholder</code>ข้อความตัวอย่าง</span></div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>24 / 30</span></footer>
+<aside class="notes" hidden>ลองคลิกช่องวันที่และสีในกรอบผลลัพธ์ เบราว์เซอร์สร้างตัวเลือกให้เอง ถ้าไม่ใส่ name ข้อมูลช่องนั้นจะไม่ถูกส่ง required และ min/max ช่วยตรวจสอบข้อมูลก่อนส่ง แต่ฝั่งเซิร์ฟเวอร์ยังต้องตรวจซ้ำเสมอ</aside>
+</section>
+<section class="slide center" id="s25" aria-label="สไลด์ 25 จาก 30" aria-hidden="true">
+
+<h2>HTML เชิงความหมาย (Semantic HTML)</h2>
+<div class="cols-5-4">
+ <div class="wire rise" aria-label="แผนผังหน้าเว็บที่แบ่งด้วยแท็กเชิงความหมาย">
+  <div class="w w-header"><code>&lt;header&gt;</code><span>ส่วนหัว โลโก้ ชื่อเว็บ</span></div>
+  <div class="w w-nav"><code>&lt;nav&gt;</code><span>เมนูนำทาง</span></div>
+  <div class="w-mid">
+   <div class="w w-main"><code>&lt;main&gt;</code><span>เนื้อหาหลักของหน้า</span>
+    <div class="w w-article"><code>&lt;article&gt;</code><span>บทความที่สมบูรณ์ในตัว</span></div>
+    <div class="w w-section"><code>&lt;section&gt;</code><span>ส่วนย่อยของเนื้อหา</span></div>
+   </div>
+   <div class="w w-aside"><code>&lt;aside&gt;</code><span>เนื้อหาเสริม</span></div>
+  </div>
+  <div class="w w-footer"><code>&lt;footer&gt;</code><span>ส่วนท้าย ติดต่อ ลิขสิทธิ์</span></div>
+ </div>
+ <div class="stack">
+  <p>แท็กเหล่านี้บอก <b>“บทบาท”</b> ของแต่ละส่วนในหน้า แทนการใช้ <code class="ic">&lt;div&gt;</code> ทั้งหมด</p>
+  <div class="row item rise" style="--i:1"><span class="dot light"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span><div><h3>ค้นหาเจอง่าย (SEO)</h3><p class="small">โปรแกรมค้นหาเข้าใจโครงสร้างเนื้อหาได้ดีขึ้น</p></div></div><div class="row item rise" style="--i:2"><span class="dot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="16" cy="4" r="1" /><path d="m18 19 1-7-6 1" /><path d="m5 8 3-3 5.5 3-2.36 3.5" /><path d="M4.24 14.5a5 5 0 0 0 6.88 6" /><path d="M13.76 17.5a5 5 0 0 0-6.88-6" /></svg></span><div><h3>เข้าถึงได้ทุกคน</h3><p class="small">โปรแกรมอ่านหน้าจอข้ามไปยังเมนูหรือเนื้อหาหลักได้</p></div></div><div class="row item rise" style="--i:3"><span class="dot light"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></span><div><h3>ดูแลง่าย</h3><p class="small">อ่านโค้ดแล้วเข้าใจทันทีว่าส่วนไหนคืออะไร</p></div></div>
+ </div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>25 / 30</span></footer>
+<aside class="notes" hidden>ให้นักศึกษาเปิดเว็บไซต์มหาวิทยาลัยแล้วกด F12 ดูว่าใช้แท็กเชิงความหมายเหล่านี้หรือไม่</aside>
+</section>
+<section class="slide " id="s26" aria-label="สไลด์ 26 จาก 30" aria-hidden="true">
+
+<div class="row between"><h2>ลองเขียนเอง: แก้โค้ดแล้วดูผลทันที</h2><button class="reset" id="liveReset" type="button"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg> เริ่มใหม่</button></div>
+<div class="demo live grow">
+ <div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg> พิมพ์โค้ดได้ในกรอบนี้</p><textarea id="liveCode" class="code editor" spellcheck="false" aria-label="แก้ไขโค้ด HTML" data-starter="<h1>ประวัติส่วนตัว</h1>
+<p>สวัสดีครับ ผมชื่อ <strong>สมใจ รักเรียน</strong></p>
+
+<h2>งานอดิเรก</h2>
+<ul>
+  <li>ถ่ายภาพ</li>
+  <li>เล่นดนตรี</li>
+</ul>
+
+<p><a href=&quot;https://www.npru.ac.th&quot;>เว็บไซต์มหาวิทยาลัย</a></p>">&lt;h1&gt;ประวัติส่วนตัว&lt;/h1&gt;
+&lt;p&gt;สวัสดีครับ ผมชื่อ &lt;strong&gt;สมใจ รักเรียน&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2&gt;งานอดิเรก&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;ถ่ายภาพ&lt;/li&gt;
+  &lt;li&gt;เล่นดนตรี&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;a href="https://www.npru.ac.th"&gt;เว็บไซต์มหาวิทยาลัย&lt;/a&gt;&lt;/p&gt;</textarea></div>
+ <div class="demo-col"><p class="lbl"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> ผลลัพธ์</p><div class="browser fill"><div class="bbar"><span></span><span></span><span></span><p>my-page.html</p></div><iframe id="livePreview" title="ผลลัพธ์จากโค้ดที่พิมพ์" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div></div>
+</div>
+<p class="note">ลองทำ: เปลี่ยนชื่อเป็นของตัวเอง · เพิ่มงานอดิเรกอีก 1 รายการ · เพิ่มรูปภาพด้วย <code class="ic">&lt;img src="images/sample.svg" alt="วิว"&gt;</code></p>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>26 / 30</span></footer>
+<aside class="notes" hidden>ให้นักศึกษาลองพิมพ์จากอุปกรณ์ของตัวเองผ่านลิงก์ของสไลด์หน้านี้ ระหว่างพิมพ์ในกรอบโค้ด ปุ่มลูกศรจะใช้เลื่อนเคอร์เซอร์ ไม่เปลี่ยนสไลด์ คลิกนอกกรอบก่อนเปลี่ยนหน้า</aside>
+</section>
+<section class="slide center" id="s27" aria-label="สไลด์ 27 จาก 30" aria-hidden="true">
+
+<h2>แนวปฏิบัติที่ดีในการเขียน HTML</h2>
+<div class="grid3">
+ <div class="card b rise" style="--i:0"><span class="dot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M10 9v7" /><path d="M14 6v10" /><circle cx="17.5" cy="12.5" r="3.5" /><circle cx="6.5" cy="12.5" r="3.5" /></svg></span><h3>ใช้ตัวพิมพ์เล็ก</h3><p class="small">ชื่อแท็กและแอตทริบิวต์ เช่น &lt;p&gt; ไม่ใช่ &lt;P&gt;</p></div><div class="card y rise" style="--i:1"><span class="dot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21 5H11" /><path d="M21 12H11" /><path d="M21 19H11" /><path d="m3 8 4 4-4 4" /></svg></span><h3>ย่อหน้าให้เป็นระเบียบ</h3><p class="small">แท็กที่ซ้อนอยู่ข้างใน ย่อหน้าเข้าไป 2 ช่อง</p></div><div class="card b rise" style="--i:2"><span class="dot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="m16 9-5.5 5.5L8 12" /></svg></span><h3>ปิดแท็กให้ครบ</h3><p class="small">และปิดตามลำดับการซ้อน</p></div><div class="card y rise" style="--i:3"><span class="dot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span><h3>ใส่ alt ทุกภาพ</h3><p class="small">อธิบายสิ่งที่อยู่ในภาพสั้น ๆ</p></div><div class="card b rise" style="--i:4"><span class="dot yel"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /><path d="m10 8-3 3 3 3" /><path d="m14 14 3-3-3-3" /></svg></span><h3>เขียนคอมเมนต์</h3><p class="small">&lt;!-- หมายเหตุ --&gt; ช่วยอธิบายโค้ด ไม่แสดงบนหน้าเว็บ</p></div><div class="card y rise" style="--i:5"><span class="dot navy"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span><h3>ระบุภาษาและ charset</h3><p class="small">lang="th" และ UTF-8 เพื่อภาษาไทยที่ถูกต้อง</p></div>
+</div>
+<div class="grid2">
+ <div class="banner b"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> <b>ตรวจสอบโค้ด:</b> validator.w3.org ช่วยหาข้อผิดพลาดตามมาตรฐาน</div>
+ <div class="banner y"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 20v-9" /><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /><path d="M14.12 3.88 16 2" /><path d="M21 21a4 4 0 0 0-3.81-4" /><path d="M21 5a4 4 0 0 1-3.55 3.97" /><path d="M22 13h-4" /><path d="M3 21a4 4 0 0 1 3.81-4" /><path d="M3 5a4 4 0 0 0 3.55 3.97" /><path d="M6 13H2" /><path d="m8 2 1.88 1.88" /><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg> <b>DevTools (F12):</b> แท็บ Elements แสดงโครงสร้างที่เบราว์เซอร์อ่านได้</div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>27 / 30</span></footer>
+<aside class="notes" hidden>ข้อผิดพลาดที่พบบ่อย: ลืมปิดแท็ก ใส่เครื่องหมายคำพูดไม่ครบ และบันทึกไฟล์เป็น .txt แทน .html</aside>
+</section>
+<section class="slide center" id="s28" aria-label="สไลด์ 28 จาก 30" aria-hidden="true">
+
+<h2>การเผยแพร่เว็บไซต์สู่อินเทอร์เน็ต</h2>
+<div class="steps">
+ <div class="step rise" style="--i:0"><span class="stepn">1</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><h3>จดชื่อโดเมน</h3><p class="small">เช่น .com .net หรือ .ac.th สำหรับสถาบันการศึกษา</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="step rise" style="--i:1"><span class="stepn">2</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg><h3>เลือกโฮสติ้ง</h3><p class="small">พื้นที่เก็บไฟล์เว็บบนเซิร์ฟเวอร์</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="step rise" style="--i:2"><span class="stepn">3</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg><h3>อัปโหลดไฟล์</h3><p class="small">ผ่านแผงควบคุม FTP/SFTP หรือ Git</p></div><span class="flow-arrow" aria-hidden="true"></span><div class="step rise" style="--i:3"><span class="stepn">4</span><svg class="i step-i" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><h3>ทดสอบผ่าน HTTPS</h3><p class="small">เปิดจากหลายอุปกรณ์ ตรวจลิงก์และรูป</p></div>
+</div>
+<div class="grid3">
+ <div class="card b sm rise" style="--i:4"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /></svg> GitHub Pages</h3><p class="small">โฮสต์เว็บแบบ Static ฟรีจากที่เก็บโค้ดบน GitHub</p></div>
+ <div class="card b sm rise" style="--i:5"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 13v8" /><path d="M5 16.75A7 7 0 1115.71 9h1.79a4.5 4.5 0 011.5 8.742" /><path d="m9 16 3-3 3 3" /></svg> Netlify / Vercel</h3><p class="small">ลากโฟลเดอร์ไปวางก็ได้เว็บพร้อมลิงก์ มีแพ็กเกจฟรี</p></div>
+ <div class="card y sm rise" style="--i:6"><h3><svg class="i inl" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg> โฮสต์ของหน่วยงาน</h3><p class="small">ใช้เซิร์ฟเวอร์และโดเมนของมหาวิทยาลัยหรือภาควิชา</p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>28 / 30</span></footer>
+<aside class="notes" hidden>หน้าเว็บที่เขียนด้วย HTML ล้วนเป็นเว็บแบบ Static จึงนำขึ้นบริการฟรีได้ง่าย เงื่อนไขของบริการฟรีอาจเปลี่ยนได้ ควรตรวจสอบจากเว็บไซต์ผู้ให้บริการก่อนสอน</aside>
+</section>
+<section class="slide " id="s29" aria-label="สไลด์ 29 จาก 30" aria-hidden="true">
+
+<div class="row between"><h2>แบบทดสอบท้ายบท</h2><p class="score" id="quizScore" aria-live="polite">คะแนน 0 / 4</p></div>
+<div class="grid2 quiz grow">
+ <div class="card b qcard rise" style="--i:0" data-answer="1"><h3><span class="qn">1</span>แท็กใดใช้สร้างลิงก์ไปยังหน้าเว็บอื่น</h3><div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">ก</span><code>&lt;link&gt;</code></button><button type="button" class="opt" data-i="1"><span class="ol">ข</span><code>&lt;a&gt;</code></button><button type="button" class="opt" data-i="2"><span class="ol">ค</span><code>&lt;href&gt;</code></button><button type="button" class="opt" data-i="3"><span class="ol">ง</span><code>&lt;url&gt;</code></button></div><p class="fb small" aria-live="polite"></p></div><div class="card b qcard rise" style="--i:1" data-answer="2"><h3><span class="qn">2</span>แอตทริบิวต์ใดของ &lt;img&gt; ช่วยผู้พิการทางสายตา</h3><div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">ก</span><code>src</code></button><button type="button" class="opt" data-i="1"><span class="ol">ข</span><code>title</code></button><button type="button" class="opt" data-i="2"><span class="ol">ค</span><code>alt</code></button><button type="button" class="opt" data-i="3"><span class="ol">ง</span><code>width</code></button></div><p class="fb small" aria-live="polite"></p></div><div class="card b qcard rise" style="--i:2" data-answer="3"><h3><span class="qn">3</span>ข้อใดเป็นแท็กที่ไม่มีแท็กปิด (Void Element)</h3><div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">ก</span><code>&lt;p&gt;</code></button><button type="button" class="opt" data-i="1"><span class="ol">ข</span><code>&lt;li&gt;</code></button><button type="button" class="opt" data-i="2"><span class="ol">ค</span><code>&lt;td&gt;</code></button><button type="button" class="opt" data-i="3"><span class="ol">ง</span><code>&lt;br&gt;</code></button></div><p class="fb small" aria-live="polite"></p></div><div class="card b qcard rise" style="--i:3" data-answer="0"><h3><span class="qn">4</span>เนื้อหาที่แสดงบนหน้าเว็บต้องอยู่ในแท็กใด</h3><div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">ก</span><code>&lt;body&gt;</code></button><button type="button" class="opt" data-i="1"><span class="ol">ข</span><code>&lt;head&gt;</code></button><button type="button" class="opt" data-i="2"><span class="ol">ค</span><code>&lt;title&gt;</code></button><button type="button" class="opt" data-i="3"><span class="ol">ง</span><code>&lt;meta&gt;</code></button></div><p class="fb small" aria-live="polite"></p></div>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>29 / 30</span></footer>
+<aside class="notes" hidden>ให้นักศึกษาตอบพร้อมกัน แล้วคลิกคำตอบที่เสียงข้างมากเลือก ระบบจะบอกว่าถูกหรือผิด คลิกใหม่ได้หลังรีเฟรชหน้า</aside>
+</section>
+<section class="slide dark center" id="s30" aria-label="สไลด์ 30 จาก 30" aria-hidden="true">
+
+<h2>สรุปบทเรียน</h2>
+<div class="sumwrap">
+ <div class="sum-art" aria-hidden="true"><div class="ring"></div><div class="core"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg></div><span class="sat s1"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg></span><span class="sat s2"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><span class="sat s3"><svg class="i " aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="18" height="7" x="3" y="3" rx="1" /><rect width="9" height="7" x="3" y="14" rx="1" /><rect width="5" height="7" x="16" y="14" rx="1" /></svg></span></div>
+ <ol class="sum">
+  <li class="rise" style="--i:0"><span class="n">1</span><div><h3 class="hl-y">HTML</h3><p>ภาษามาร์กอัปที่ใช้แท็กบอกโครงสร้างของเนื้อหาบนเว็บ</p></div></li><li class="rise" style="--i:1"><span class="n">2</span><div><h3 class="hl-y">โครงสร้างเอกสาร</h3><p>&lt;!DOCTYPE html&gt; · html · head · body</p></div></li><li class="rise" style="--i:2"><span class="n">3</span><div><h3 class="hl-y">แท็กพื้นฐาน</h3><p>ข้อความ รายการ ลิงก์ รูปภาพ สื่อ ตาราง และฟอร์ม พร้อมการใช้เส้นทางไฟล์ให้ถูกต้อง</p></div></li><li class="rise" style="--i:3"><span class="n">4</span><div><h3 class="hl-y">Semantic HTML</h3><p>header · nav · main · article · section · aside · footer</p></div></li><li class="rise" style="--i:4"><span class="n">5</span><div><h3 class="hl-y">เผยแพร่เว็บ</h3><p>โดเมน + โฮสติ้ง + อัปโหลดไฟล์ หรือใช้บริการฟรี เช่น GitHub Pages</p></div></li><li class="rise" style="--i:5"><span class="n">6</span><div><h3 class="hl-y">ก้าวต่อไป</h3><p>ตกแต่งหน้าเว็บให้สวยงามด้วย CSS</p></div></li>
+ </ol>
+</div>
+<footer class="foot"><span>การพัฒนาเว็บด้วยภาษา HTML เบื้องต้น</span><span>30 / 30</span></footer>
+<aside class="notes" hidden>ทบทวนประเด็นสำคัญทั้ง 5 ข้อ และเปิดโอกาสให้นักศึกษาถามคำถาม</aside>
+</section>
+ </div>
+</main>
+<nav class="controls" aria-label="ควบคุมสไลด์">
+ <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+ <span id="counter" aria-live="polite">1 / 30</span>
+ <button id="next" aria-label="สไลด์ถัดไป">›</button>
+ <button id="notesBtn" aria-label="แสดงบันทึกผู้สอน (N)" title="บันทึกผู้สอน (N)">บันทึก</button>
+ <button id="fsBtn" aria-label="เต็มจอ (F)" title="เต็มจอ (F)">⛶</button>
+</nav>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="notes-panel" id="notesPanel" hidden><b>บันทึกผู้สอน</b><p id="notesText"></p></div>
+<script>(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var n = slides.length, cur = 0;
+  var counter = document.getElementById('counter'), bar = document.getElementById('bar');
+  var panel = document.getElementById('notesPanel'), notesText = document.getElementById('notesText');
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, (window.innerHeight - 8) / 720);
+    deck.style.transform = 'scale(' + s + ')';
+  }
+  function restartGifs(sl) {
+    sl.querySelectorAll('.gif img').forEach(function (img) { var src = img.getAttribute('src'); img.src = ''; img.src = src; });
+  }
+  function go(i, push) {
+    i = Math.max(0, Math.min(n - 1, i));
+    slides[cur].classList.remove('active'); slides[cur].setAttribute('aria-hidden', 'true');
+    cur = i;
+    var sl = slides[cur];
+    sl.classList.add('active'); sl.removeAttribute('aria-hidden');
+    restartGifs(sl);
+    counter.textContent = (cur + 1) + ' / ' + n;
+    bar.style.width = ((cur + 1) / n * 100) + '%';
+    var note = sl.querySelector('.notes');
+    notesText.textContent = note ? note.textContent : '';
+    if (push !== false) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function toggleNotes() { panel.hidden = !panel.hidden; }
+  function fullscreen() {
+    if (!document.fullscreenElement) { (document.documentElement.requestFullscreen || function () {}).call(document.documentElement); }
+    else if (document.exitFullscreen) { document.exitFullscreen(); }
+  }
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  document.getElementById('notesBtn').onclick = toggleNotes;
+  document.getElementById('fsBtn').onclick = fullscreen;
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('textarea, input, select')) return;
+    if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': go(cur + 1); e.preventDefault(); break;
+      case 'ArrowLeft': case 'PageUp': go(cur - 1); e.preventDefault(); break;
+      case 'Home': go(0); break;
+      case 'End': go(n - 1); break;
+      case 'n': case 'N': toggleNotes(); break;
+      case 'f': case 'F': fullscreen(); break;
+    }
+  });
+  var x0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = (e.target.closest && e.target.closest('textarea')) ? null : e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  var ed = document.getElementById('liveCode'), pv = document.getElementById('livePreview');
+  if (ed && pv) {
+    var head = '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><base target="_blank"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap"><style>body{font-family:Sarabun,Tahoma,sans-serif;margin:14px 18px;line-height:1.5;color:#1A2238}img{max-width:100%;height:auto}</style></head><body>';
+    var t = null;
+    var render = function () { pv.srcdoc = head + ed.value + '</body></html>'; };
+    ed.addEventListener('input', function () { clearTimeout(t); t = setTimeout(render, 250); });
+    ed.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') { e.preventDefault(); var s = ed.selectionStart; ed.setRangeText('  ', s, ed.selectionEnd, 'end'); render(); }
+      if (e.key === 'Escape') { ed.blur(); }
+    });
+    document.getElementById('liveReset').onclick = function () { ed.value = ed.getAttribute('data-starter'); render(); };
+    render();
+  }
+
+  var score = 0, scoreEl = document.getElementById('quizScore');
+  document.querySelectorAll('.qcard').forEach(function (card) {
+    var ans = parseInt(card.getAttribute('data-answer'), 10), fb = card.querySelector('.fb');
+    card.querySelectorAll('.opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pick = parseInt(btn.getAttribute('data-i'), 10);
+        card.querySelectorAll('.opt').forEach(function (b) { b.disabled = true; });
+        card.querySelectorAll('.opt')[ans].classList.add('correct');
+        if (pick === ans) { fb.textContent = 'ถูกต้อง!'; fb.className = 'fb small ok'; score++; }
+        else { btn.classList.add('wrong'); fb.textContent = 'ยังไม่ถูก คำตอบที่ถูกคือข้อ ' + 'กขคง'.charAt(ans); fb.className = 'fb small no'; }
+        if (scoreEl) scoreEl.textContent = 'คะแนน ' + score + ' / ' + document.querySelectorAll('.qcard').length;
+      });
+    });
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { var h = parseInt(location.hash.slice(1), 10); if (h && h - 1 !== cur) go(h - 1, false); });
+  fit();
+  var start = parseInt(location.hash.slice(1), 10);
+  slides.forEach(function (s) { s.classList.remove('active'); });
+  cur = 0; slides[0].classList.add('active');
+  go(start ? start - 1 : 0, false);
+})();
+</script>
+</body>
+</html>

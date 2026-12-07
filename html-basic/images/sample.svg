@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="ภาพวิวภูเขาและพระอาทิตย์">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F5FBF"/>
+      <stop offset="1" stop-color="#A9C8F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="470" cy="120" r="54" fill="#FFC72C"/>
+  <polygon points="0,300 150,130 260,250 360,150 520,300" fill="#0F2A5F"/>
+  <polygon points="220,300 420,110 640,300" fill="#21407A"/>
+  <polygon points="390,140 420,110 452,140 432,134 420,146 406,134" fill="#EEF3FC"/>
+  <rect y="290" width="640" height="70" fill="#2E8B57"/>
+  <path d="M0 300 Q160 280 320 300 T640 296 V360 H0 Z" fill="#3FA56B"/>
+</svg>
